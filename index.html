@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سُوق — الاستثمار الواعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #151916;
+      --muted: #747b76;
+      --line: #e7eae7;
+      --paper: #f7f8f5;
+      --green: #1f6947;
+      --green-dark: #17533a;
+      --lime: #dff36b;
+      --red: #bb554d;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Tajawal", sans-serif;
+      overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    .shell { max-width: 1440px; margin: auto; }
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 54px;
+      background: rgba(247,248,245,.92);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--lime); display: grid; place-items: center;
+      transform: rotate(-8deg);
+    }
+    .brand-mark svg { width: 22px; transform: rotate(8deg); }
+    nav { display: flex; gap: 34px; align-items: center; }
+    nav a { color: #606762; text-decoration: none; font-weight: 700; font-size: 15px; }
+    nav a.active { color: var(--ink); }
+    .header-actions { display: flex; align-items: center; gap: 12px; direction: ltr; }
+    .icon-btn, .profile-btn {
+      border: 1px solid var(--line); background: var(--white); color: var(--ink);
+      cursor: pointer;
+    }
+    .icon-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; }
+    .profile-btn {
+      height: 42px; border-radius: 22px; padding: 4px 13px 4px 5px;
+      display: flex; align-items: center; gap: 8px; direction: rtl;
+    }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #f0cc9d; display: grid; place-items: center; font-size: 12px; }
+
+    main { padding: 38px 54px 54px; }
+    .top-row { display: grid; grid-template-columns: 1.65fr .85fr; gap: 24px; }
+    .hero {
+      min-height: 300px; border-radius: 22px; background: var(--green);
+      position: relative; overflow: hidden; color: white;
+      display: flex; align-items: flex-end; padding: 38px;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 82% 30%, rgba(223,243,107,.16) 0 2px, transparent 3px),
+        linear-gradient(135deg, transparent 45%, rgba(255,255,255,.035) 45%);
+      background-size: 27px 27px, 100% 100%;
+    }
+    .orb {
+      position: absolute; width: 270px; height: 270px; border-radius: 50%;
+      left: 38px; top: -55px;
+      background: radial-gradient(circle at 55% 45%, #4a9271 0 22%, #2b7654 23% 44%, #236746 45% 64%, #1c5b3f 65%);
+      box-shadow: inset 22px -18px 50px rgba(0,0,0,.12);
+      opacity: .95;
+    }
+    .orb::after {
+      content: ""; position: absolute; width: 96px; height: 96px; border: 1px solid rgba(223,243,107,.38);
+      border-radius: 50%; right: 18px; top: 49px;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 58%; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--lime); font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--lime); border-radius: 50%; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 3vw, 43px); line-height: 1.25; letter-spacing: -.8px; }
+    .hero p { margin: 0 0 22px; color: #d4e2da; line-height: 1.8; max-width: 480px; }
+    .cta { border: 0; background: var(--lime); color: #1b382b; height: 46px; border-radius: 12px; padding: 0 18px; font-weight: 800; cursor: pointer; }
+    .hero-stats {
+      position: absolute; left: 38px; bottom: 35px; z-index: 3;
+      direction: ltr; display: grid; grid-template-columns: repeat(2, 112px); gap: 12px;
+    }
+    .hero-stat { border-right: 1px solid rgba(255,255,255,.18); padding-right: 14px; }
+    .hero-stat strong { display: block; font-family: "DM Sans"; font-size: 20px; direction: ltr; }
+    .hero-stat span { color: #c7d9cf; font-size: 11px; }
+
+    .side-card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .card-head h3 { margin: 0; font-size: 17px; }
+    .period { color: var(--muted); direction: ltr; font-size: 12px; font-family: "DM Sans"; }
+    .market-line { position: relative; height: 128px; direction: ltr; margin: 4px 0 12px; }
+    .market-line svg { width: 100%; height: 100%; overflow: visible; }
+    .market-grid { position: absolute; inset: 0; background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 32px); }
+    .market-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .summary-item { background: var(--paper); border-radius: 12px; padding: 11px 12px; }
+    .summary-item span { display: block; color: var(--muted); font-size: 11px; }
+    .summary-item strong { font-family: "DM Sans"; direction: ltr; display: block; margin-top: 4px; }
+    .gain { color: var(--green); }
+
+    .section { margin-top: 38px; }
+    .section-title { display: flex; align-items: end; justify-content: space-between; margin-bottom: 16px; }
+    .section-title h2 { margin: 0; font-size: 22px; }
+    .section-title a { color: var(--green); text-decoration: none; font-size: 13px; font-weight: 800; }
+    .stock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stock-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px; cursor: pointer; transition: .22s ease;
+    }
+    .stock-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(30,55,43,.08); }
+    .stock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .company { display: flex; align-items: center; gap: 10px; direction: rtl; }
+    .logo { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-family: "DM Sans"; font-weight: 800; font-size: 13px; }
+    .logo.apple { background: #181b19; color: #fff; }
+    .logo.nvidia { background: #76b900; color: #fff; }
+    .logo.microsoft { background: #eef3fa; color: #557bb7; }
+    .logo.saudi { background: #e6f1eb; color: #1f6947; }
+    .company-name strong { display: block; font-size: 14px; }
+    .company-name span { color: var(--muted); font-family: "DM Sans"; font-size: 11px; direction: ltr; display: block; }
+    .halal { color: var(--green); background: #edf6ef; border-radius: 20px; padding: 5px 8px; font-size: 10px; font-weight: 800; }
+    .stock-bottom { display: flex; align-items: flex-end; justify-content: space-between; direction: ltr; }
+    .price strong { display: block; direction: ltr; text-align: right; font-family: "DM Sans"; font-size: 19px; }
+    .price span { display: block; text-align: right; font-family: "DM Sans"; font-size: 11px; margin-top: 3px; }
+    .mini { width: 82px; height: 38px; }
+    .mini path { fill: none; stroke: var(--green); stroke-width: 2.2; }
+
+    .insights { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; }
+    .learn-card {
+      min-height: 210px; border-radius: 18px; background: #f0c66c;
+      display: grid; grid-template-columns: 1.2fr .8fr; overflow: hidden;
+    }
+    .learn-copy { padding: 28px; position: relative; z-index: 2; }
+    .learn-copy span { font-size: 12px; font-weight: 800; }
+    .learn-copy h3 { margin: 10px 0 8px; font-size: 24px; }
+    .learn-copy p { color: #65552f; font-size: 13px; line-height: 1.7; max-width: 430px; }
+    .learn-art { position: relative; }
+    .coin {
+      position: absolute; width: 145px; height: 145px; border-radius: 50%;
+      left: 26px; bottom: -36px; background: linear-gradient(145deg,#ffe29a,#dda348);
+      box-shadow: inset -14px -12px 28px rgba(122,78,20,.16), 0 12px 30px rgba(99,67,21,.12);
+    }
+    .coin::before { content: "$"; position: absolute; inset: 29px; border-radius: 50%; border: 2px solid rgba(121,83,33,.28); display: grid; place-items: center; font-family: "DM Sans"; font-size: 52px; color: #956d32; }
+    .guide-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .guide-list { display: grid; gap: 10px; }
+    .guide-item { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .guide-item:last-child { border: 0; }
+    .guide-num { width: 34px; height: 34px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; color: var(--green); font-family: "DM Sans"; font-weight: 800; }
+    .guide-item div strong { display: block; font-size: 13px; }
+    .guide-item div span { color: var(--muted); font-size: 11px; }
+    .top-table {
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+    .table-head, .table-row {
+      display: grid;
+      grid-template-columns: 46px 2fr 1fr 1.2fr 1.1fr 1fr;
+      align-items: center;
+      padding: 0 18px;
+      direction: rtl;
+    }
+    .table-head {
+      height: 48px;
+      color: var(--muted);
+      background: #fafbf9;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .table-row {
+      min-height: 68px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .table-row:last-child { border-bottom: 0; }
+    .table-row:hover { background: #fbfcf9; }
+    .rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-family: "DM Sans";
+    }
+    .table-company { display: flex; align-items: center; gap: 10px; }
+    .table-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: "DM Sans";
+      font-weight: 800;
+    }
+    .table-logo.amazon { background: #fff1d7; color: #b87018; }
+    .table-logo.google { background: #edf3ff; color: #4285f4; }
+    .table-logo.meta { background: #edf1ff; color: #2367e8; }
+    .table-logo.tesla { background: #fdebec; color: #b94646; }
+    .table-logo.broadcom { background: #e9f1f5; color: #355f75; }
+    .table-logo.eli { background: #f1eee2; color: #6d622f; }
+    .loss { color: var(--red); }
+    .market-note {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin: 12px 4px 0;
+    }
+
+    @media (max-width: 1050px) {
+      header, main { padding-right: 28px; padding-left: 28px; }
+      nav { display: none; }
+      .top-row { grid-template-columns: 1fr; }
+      .stock-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      header { height: 68px; padding: 0 16px; }
+      main { padding: 20px 16px 40px; }
+      .profile-btn span:last-child { display: none; }
+      .hero { min-height: 390px; align-items: flex-end; padding: 24px; }
+      .hero-content { max-width: 100%; }
+      .orb { width: 210px; height: 210px; left: 50%; transform: translateX(-50%); top: -70px; }
+      .hero-stats { left: 24px; bottom: 28px; display: none; }
+      .stock-grid { grid-template-columns: 1fr; }
+      .insights { grid-template-columns: 1fr; }
+      .learn-card { grid-template-columns: 1fr .5fr; }
+      .top-table { overflow-x: auto; }
+      .table-head, .table-row { width: 720px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>
+        </div>
+        سُوق
+      </div>
+      <nav>
+        <a class="active" href="#">الرئيسية</a>
+        <a href="#markets">الأسواق</a>
+        <a href="#companies">الشركات</a>
+        <a href="#top-companies">توب الشركات</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="الإشعارات">♢</button>
+        <button class="profile-btn"><span class="avatar">خ</span><span>حسابي</span></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="top-row">
+        <section class="hero">
+          <div class="orb"></div>
+          <div class="hero-content">
+            <div class="eyebrow">نظرة سوق اليوم</div>
+            <h1>استثمر بوعي، وابنِ مستقبلك</h1>
+            <p>تابع أهم الأسواق والشركات العالمية، وافهم أساسيات الاستثمار المتوافق مع مبادئ الشريعة الإسلامية.</p>
+            <button class="cta" onclick="document.querySelector('#companies').scrollIntoView({behavior:'smooth'})">استكشف الأسواق</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>18,240</strong><span>ساعة تداول نشطة</span></div>
+            <div class="hero-stat"><strong>+12.8%</strong><span>نمو هذا العام</span></div>
+          </div>
+        </section>
+
+        <aside class="side-card" id="markets">
+          <div class="card-head"><h3>مؤشر الأسواق</h3><span class="period">Today</span></div>
+          <div class="market-line">
+            <div class="market-grid"></div>
+            <svg viewBox="0 0 300 130" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#55a77e" stop-opacity=".24"/>
+                  <stop offset="1" stop-color="#55a77e" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,101 C24,96 38,104 58,89 C78,73 88,91 107,79 C128,66 141,78 158,61 C176,43 192,64 211,48 C231,30 246,42 263,27 C278,15 289,22 300,10 L300,130 L0,130 Z" fill="url(#fill)"/>
+              <path id="marketPath" d="M0,101 C24,96 38,104 58,89 C78,73 88,91 107,79 C128,66 141,78 158,61 C176,43 192,64 211,48 C231,30 246,42 263,27 C278,15 289,22 300,10" fill="none" stroke="#2f815c" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="market-summary">
+            <div class="summary-item"><span>نمو المؤشر</span><strong id="marketChange" class="gain">تحميل...</strong></div>
+            <div class="summary-item"><span>القيمة الآن</span><strong id="marketPrice">تحميل...</strong></div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="section" id="companies">
+        <div class="section-title"><h2>أكبر الشركات العالمية</h2><a href="#">عرض الكل ←</a></div>
+        <div class="stock-grid">
+          <article class="stock-card" data-symbol="AAPL">
+            <div class="stock-top"><div class="company"><div class="logo apple">A</div><div class="company-name"><strong>Apple</strong><span>AAPL</span></div></div><span class="halal">حلال مبدئيًا</span></div>
+            <div class="stock-bottom"><div class="mini"><svg viewBox="0 0 82 38"><path d="M1 31 C12 28,14 20,24 24 S37 15,45 18 S58 8,67 12 S75 6,81 4"/></svg></div><div class="price"><strong>$228.42</strong><span class="gain">+1.82%</span></div></div>
+          </article>
+          <article class="stock-card" data-symbol="NVDA">
+            <div class="stock-top"><div class="company"><div class="logo nvidia">NV</div><div class="company-name"><strong>NVIDIA</strong><span>NVDA</span></div></div><span class="halal">حلال مبدئيًا</span></div>
+            <div class="stock-bottom"><div class="mini"><svg viewBox="0 0 82 38"><path d="M1 32 C10 31,16 24,23 26 S36 20,43 23 S55 12,62 15 S73 7,81 3"/></svg></div><div class="price"><strong>$134.29</strong><span class="gain">+2.31%</span></div></div>
+          </article>
+          <article class="stock-card" data-symbol="MSFT">
+            <div class="stock-top"><div class="company"><div class="logo microsoft">M</div><div class="company-name"><strong>Microsoft</strong><span>MSFT</span></div></div><span class="halal">حلال مبدئيًا</span></div>
+            <div class="stock-bottom"><div class="mini"><svg viewBox="0 0 82 38"><path d="M1 29 C12 33,19 24,27 26 S40 16,48 19 S61 10,68 13 S76 8,81 6"/></svg></div><div class="price"><strong>$424.56</strong><span class="gain">+0.74%</span></div></div>
+          </article>
+          <article class="stock-card" data-symbol="2222.SA">
+            <div class="stock-top"><div class="company"><div class="logo saudi">M</div><div class="company-name"><strong>أرامكو</strong><span>2222.SA</span></div></div><span class="halal">متوافق شرعيًا</span></div>
+            <div class="stock-bottom"><div class="mini"><svg viewBox="0 0 82 38"><path d="M1 25 C10 20,17 29,27 22 S39 27,48 18 S60 20,68 11 S76 13,81 7"/></svg></div><div class="price"><strong>ر.س 28.45</strong><span class="gain">+0.58%</span></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="top-companies">
+        <div class="section-title"><h2>توب 10 شركات عالمية في الأسهم والتداول</h2><a href="#">مقارنة الشركات ←</a></div>
+        <div class="top-table">
+          <div class="table-head">
+            <span>الشركة</span><span>رمز السهم</span><span>السعر التقريبي</span><span>التغير اليومي</span><span>حالة الاختيار</span>
+          </div>
+          <div class="table-row" data-symbol="AAPL"><b class="rank">1</b><div class="table-company"><span class="table-logo apple">A</span><strong>Apple</strong></div><span>AAPL</span><strong class="live-price">تحميل...</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
+          <div class="table-row" data-symbol="NVDA"><b class="rank">2</b><div class="table-company"><span class="table-logo nvidia">N</span><strong>NVIDIA</strong></div><span>NVDA</span><strong class="live-price">تحميل...</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
+          <div class="table-row" data-symbol="MSFT"><b class="rank">3</b><div class="table-company"><span class="table-logo microsoft">M</span><strong>Microsoft</strong></div><span>MSFT</span><strong class="live-price">تحميل...</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
+          <div class="table-row" data-symbol="AMZN"><b class="rank">4</b><div class="table-company"><span class="table-logo amazon">a</span><strong>Amazon</strong></div><span>AMZN</span><strong class="live-price">تحميل...</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
+          <div class="table-row" data-symbol="GOOGL"><b class="rank">5</b><div class="table-company"><span class="table-logo google">G</span><strong>Alphabet</strong></div><span>GOOGL</span><strong class="live-price">تحميل...</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
+          <div class="table-row" data-symbol="META"><b class="rank">6</b><div class="table-company"><span class="table-logo meta">∞</span><strong>Meta Platforms</strong></div><span>META</span><strong class="live-price">تحميل...</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
+          <div class="table-row" data-symbol="TSLA"><b class="rank">7</b><div class="table-company"><span class="table-logo tesla">T</span><strong>Tesla</strong></div><span>TSLA</span><strong class="live-price">تحميل...</strong><strong class="live-change">--</strong><span class="halal">مراجعة شرعية</span></div>
+          <div class="table-row" data-symbol="AVGO"><b class="rank">8</b><div class="table-company"><span class="table-logo broadcom">B</span><strong>Broadcom</strong></div><span>AVGO</span><strong class="live-price">تحميل...</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
+          <div class="table-row" data-symbol="2222.SA"><b class="rank">9</b><div class="table-company"><span class="table-logo saudi">M</span><strong>أرامكو</strong></div><span>2222.SA</span><strong class="live-price">تحميل...</strong><strong class="live-change">--</strong><span class="halal">متوافق شرعيًا</span></div>
+          <div class="table-row" data-symbol="LLY"><b class="rank">10</b><div class="table-company"><span class="table-logo eli">E</span><strong>ELI Lilly</strong></div><span>LLY</span><strong class="live-price">تحميل...</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
+        </div>
+        <p class="market-note" id="dataStatus">بيانات مباشرة من Yahoo Finance. قد تتأخر الأسعار بحسب وقت السوق أو توفر المصدر. راجع منصة التداول واخضع قرار الشراء للمراجعة الشرعية والمخاطر.</p>
+      </section>
+    </main>
+  </div>
+      <script>
+        const toAmount = (value, currency) => {
+          const locale = currency === "SAR" ? "ar-SA" : "en-US";
+          return new Intl.NumberFormat(locale, {
+            style: "currency",
+            currency: currency || "USD",
+            maximumFractionDigits: 2
+          }).format(value);
+        };
+
+        async function loadQuote(symbol) {
+          let payload;
+          try {
+            const proxyResponse = await fetch(`/api/quote?symbol=${encodeURIComponent(symbol)}`);
+            if (proxyResponse.ok) payload = await proxyResponse.json();
+          } catch (error) {
+            payload = null;
+          }
+
+          if (!payload) {
+            const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=5d`;
+            const response = await fetch(yahooUrl);
+            if (!response.ok) throw new Error(`تعذر جلب ${symbol}`);
+            payload = await response.json();
+          }
+          const chart = payload.chart?.result?.[0];
+          if (!chart) throw new Error(`لا توجد بيانات لـ ${symbol}`);
+          return chart;
+        }
+
+        function applyQuote(chart) {
+          const meta = chart.meta;
+          const price = meta.regularMarketPrice ?? meta.chartPreviousClose;
+          const change = meta.regularMarketChangePercent;
+          if (typeof change !== "number") return;
+          const changeText = `${change >= 0 ? "+" : ""}${change.toFixed(2)}%`;
+          const currency = meta.currency === "SAR" ? "SAR" : meta.currency || "USD";
+
+          document.querySelectorAll(`[data-symbol="${CSS.escape(meta.symbol)}"]`).forEach((element) => {
+            const priceElement = element.querySelector(".live-price, .price strong");
+            const changeElement = element.querySelector(".live-change, .price span");
+            if (priceElement) priceElement.textContent = toAmount(price, currency);
+            if (changeElement) {
+              changeElement.textContent = changeText;
+              changeElement.classList.toggle("gain", change >= 0);
+              changeElement.classList.toggle("loss", change < 0);
+            }
+          });
+        }
+
+        async function loadMarketData() {
+          const symbols = ["AAPL", "NVDA", "MSFT", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "2222.SA", "LLY", "^GSPC"];
+          let successCount = 0;
+
+          await Promise.all(symbols.map(async (symbol) => {
+            try {
+              const chart = await loadQuote(symbol);
+              successCount++;
+              if (symbol === "^GSPC") {
+                const meta = chart.meta;
+                const change = meta.regularMarketChangePercent;
+                const price = meta.regularMarketPrice;
+                document.getElementById("marketPrice").textContent = toAmount(price, meta.currency || "USD");
+                if (typeof change === "number") {
+                  document.getElementById("marketChange").textContent = `${change >= 0 ? "+" : ""}${change.toFixed(2)}%`;
+                }
+                const closes = chart.indicators?.quote?.[0]?.close?.filter((value) => typeof value === "number");
+                if (closes?.length > 1) {
+                  const min = Math.min(...closes);
+                  const max = Math.max(...closes);
+                  const range = max - min || 1;
+                  const points = closes.map((value, index) =>
+                    `${(index / (closes.length - 1)) * 300},${118 - ((value - min) / range) * 108}`
+                  ).join(" L");
+                  document.getElementById("marketPath").setAttribute("d", `M${points}`);
+                }
+              } else {
+                applyQuote(chart);
+              }
+            } catch (error) {
+              const element = document.querySelector(`[data-symbol="${CSS.escape(symbol)}"]`);
+              if (element) {
+                element.querySelectorAll(".live-price, .price strong").forEach((item) => item.textContent = "غير متاح");
+                element.querySelectorAll(".live-change, .price span").forEach((item) => item.textContent = "--");
+              }
+            }
+          }));
+
+          const status = document.getElementById("dataStatus");
+          if (successCount > 0) {
+            const now = new Intl.DateTimeFormat("ar-SA", { hour: "2-digit", minute: "2-digit" }).format(new Date());
+            status.textContent = `تم التحديث مباشرة في ${now} من Yahoo Finance. قد تتأخر الأسعار بحسب وقت السوق أو توفر المصدر. راجع منصة التداول قبل اتخاذ قرار استثماري.`;
+          } else {
+            status.textContent = "تعذر الاتصال بمصدر الأسعار المباشرة حالياً. يرجى إعادة المحاولة أو مراجعة منصة تداول موثوقة.";
+          }
+        }
+
+        loadMarketData();
+      </script>
+</body>
+</html>
