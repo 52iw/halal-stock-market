@@ -43,8 +43,11 @@
     .console-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;height:238px}.console-card{border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.055);padding:14px}.console-card.large{direction:rtl}.console-card.large small{display:block;color:#b9c9c1;font-size:10px}.console-card.large h3{font-size:17px;margin:8px 0 12px;color:white}.skill-meter{display:grid;gap:8px}.skill-meter div{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;color:#c9d6d0;font-size:9px}.skill-meter i{height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}.skill-meter i::before{content:"";display:block;width:var(--v);height:100%;border-radius:5px;background:var(--lime)}
     .command-card{direction:rtl}.command-card small{color:#a9bbb2;font-size:9px}.command-line{margin-top:14px;font-family:"DM Sans";font-size:10px;color:#eaf1ed}.command-line b{color:var(--lime)}.terminal-output{margin-top:18px;color:#aebeb5;font-size:9px;line-height:2}.terminal-output span{color:var(--lime)}
     .trust-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;border:1px solid var(--line);border-radius:16px;background:white;padding:12px 16px}.trust-strip strong{font-size:12px}.source-pills{display:flex;gap:7px}.source-pills span{border-radius:18px;background:#eff3ee;color:#617069;font-size:10px;font-weight:800;padding:7px 9px}
+    .domain-grid{grid-template-columns:repeat(4,1fr)}.domain{min-height:250px}.domain.extra{display:none}.domain.extra.visible{display:block}
+    .salary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.salary-card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;overflow:hidden}.salary-card::after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:#eff4ef;left:-22px;bottom:-35px}.salary-card span{color:var(--muted);font-size:11px}.salary-card h3{font-size:15px;margin:8px 0}.salary-card strong{display:block;font-family:"DM Sans";direction:ltr;text-align:right;font-size:20px;color:var(--green)}.salary-card p{font-size:10px;color:var(--muted);line-height:1.7}.salary-card a{color:var(--green);font-size:10px;font-weight:800;text-decoration:none}.salary-note{color:var(--muted);font-size:11px;line-height:1.8;margin:10px 2px 0}
     @media(max-width:1050px){header,main{padding-right:24px;padding-left:24px}nav{display:none}.hero{grid-template-columns:1fr}.network{display:none}.stats,.role-grid{grid-template-columns:repeat(2,1fr)}.track-grid,.university-grid{grid-template-columns:1fr}.source-grid{grid-template-columns:repeat(2,1fr)}.domain-grid{grid-template-columns:1fr}}
     @media(max-width:700px){header{height:68px;padding:0 16px}.header-actions button:first-child{display:none}main{padding:18px 16px 40px}.hero{min-height:500px}.hero-copy{padding:32px 24px}.hero h1{font-size:44px}.stats,.role-grid,.source-grid{grid-template-columns:1fr}.roadmap-list{grid-template-columns:repeat(2,1fr)}.domain-grid{grid-template-columns:1fr}.section-head{align-items:start}.footer{padding-right:16px;padding-left:16px}}
+    @media(max-width:1050px){.salary-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.salary-grid{grid-template-columns:1fr}.career-console{display:none}.trust-strip{align-items:flex-start;flex-direction:column}.source-pills{flex-wrap:wrap}}
   </style>
 </head>
 <body>
@@ -97,7 +100,7 @@
           <button class="generate" id="generatePlan">أنشئ خطتي الأسبوعية</button>
         </div>
         <div class="planner-result">
-          <div class="plan-top"><h3 id="planTitle">خطة الذكاء الاصطناعي للمبتدئين</h3><span class="plan-badge" id="planDuration">10 ساعات / أسبوع</span></div>
+          <div class="plan-top"><h3 id="planTitle">أسس الذكاء الاصطناعي للمبتدئين</h3><span class="plan-badge" id="planDuration">8 ساعات / أسبوع</span></div>
           <div class="week-list" id="weekList"></div>
         </div>
       </div>
@@ -109,7 +112,22 @@
         <article class="domain"><div class="domain-top"><div class="domain-icon ai">AI</div><span>الذكاء الاصطناعي</span></div><h3>نماذج، بيانات، وتطبيقات ذكية</h3><p>يبني أنظمة تتعلم من البيانات وتدعم القرار، النصوص، الرؤية الحاسوبية، والتوصيات.</p><ul><li>Python وعلوم البيانات</li><li>تعلم آلي ونماذج لغوية كبيرة</li><li>تنقيح بيانات وتقييم نماذج</li></ul></article>
         <article class="domain"><div class="domain-top"><div class="domain-icon code">{" "}</div><span>هندسة البرمجيات</span></div><h3>منتجات تعمل على الويب والجوال والسحابة</h3><p>تحويل المتطلبات إلى أنظمة موثوقة قابلة للتوسع والصيانة باستخدام أدوات اختبار ونشر حديثة.</p><ul><li>JavaScript وPython وJava أو C#</li><li>واجهات وتطبيقات وخدمات خلفية</li><li>Git وDevOps والحوسبة السحابية</li></ul></article>
         <article class="domain"><div class="domain-top"><div class="domain-icon security">CY</div><span>الأمن السيبراني</span></div><h3>حماية الأنظمة والبيانات والبنية الرقمية</h3><p>كشف التهديدات، تقوية الأنظمة، الاستجابة للحوادث، والامتثال للمعايير الوطنية والدولية.</p><ul><li>شبكات وأدوات SOC وتحليل أحمال</li><li>اختبار اختراق أخلاقي وHardening</li><li>إدارة مخاطر والاستجابة للحوادث</li></ul></article>
+        <article class="domain"><div class="domain-top"><div class="domain-icon ai">DS</div><span>علم البيانات</span></div><h3>تحويل البيانات إلى قرار اقتصادي</h3><p>تحليل اتجاهات، تصميم لوحات قيادة، واستخراج مؤشرات تساعد المؤسسات على اتخاذ القرار.</p><ul><li>SQL وPython وPower BI</li><li>إحصاء وتحليل تجريبي</li><li>قوالب BI وقياس أثر</li></ul></article>
+        <article class="domain"><div class="domain-top"><div class="domain-icon code">CL</div><span>السحابة والمنصات</span></div><h3>بنية موثوقة قابلة للتوسع والأتمتة</h3><p>تصميم خوادم وخدمات واستضافة ومراقبة ونشر آمن للتطبيقات من خلال مزودي سحابة عالميين ومحليين.</p><ul><li>Linux وDocker وKubernetes</li><li>CI/CD وIaC وTerraform</li><li>SRE ومراقبة وتكلفة وأداء</li></ul></article>
+        <article class="domain"><div class="domain-top"><div class="domain-icon code">UX</div><span>تصميم وتجربة المستخدم</span></div><h3>واجهات رقمية سهلة وجذابة</h3><p>بحث عن المستخدم، تصميم نماذج، اختبار قابلية الاستخدام، وبناء أنظمة تصميم متصلة بالمنتج.</p><ul><li>Figma ونماذج تفاعلية</li><li>User Research واختبارات</li><li>Design Systems وإتاحة الوصول</li></ul></article>
+        <article class="domain"><div class="domain-top"><div class="domain-icon security">QA</div><span>الجودة والاختبار</span></div><h3>الثقة في كل إصدار رقمي</h3><p>اختبار يدوي وآلي، أتمتة مسارات المستخدم، قياس الأداء، وضمان عدم تدهور النظام مع التغيير.</p><ul><li>Manual وAPI وE2E testing</li><li>Playwright وSelenium وPostman</li><li>CI testing وتقارير جودة</li></ul></article>
       </div>
+    </section>
+
+    <section class="section" id="salaries">
+      <div class="section-head"><div><h2>مؤشرات الرواتب الشهرية في السعودية</h2><p>نطاقات تقريبية بواقع الخبرة ونوع القطاع؛ ليست عرضًا رسميًا ولا ضمانًا للراتب</p></div><a href="#salary-sources">المصادر ←</a></div>
+      <div class="salary-grid">
+        <article class="salary-card"><span>مبتدئ → متوسط</span><h3>مهندس برمجيات</h3><strong>8,000 – 18,000 ر.س</strong><p>الأعلى في شركات التقنية والمالية والسحابة بحسب المهارات والموقع.</p><a href="https://sa.indeed.com/career/software-engineer/salaries" target="_blank" rel="noopener">مصدر تنبيهات الرواتب ←</a></article>
+        <article class="salary-card"><span>مبتدئ → متوسط</span><h3>مهندس ذكاء اصطناعي</h3><strong>10,000 – 22,000 ر.س</strong><p>يتغير حسب التأهيل في ML وNLP والحوسبة السحابية وإنتاج النماذج.</p><a href="https://www.glassdoor.com/Salaries/saudi-arabia-machine-learning-engineer-salary-SRCH_IL.0,12_IN223_KO13,38.htm" target="_blank" rel="noopener">مؤشر Glassdoor ←</a></article>
+        <article class="salary-card"><span>مبتدئ → متوسط</span><h3>محلل أمن سيبراني</h3><strong>8,000 – 20,000 ر.س</strong><p>يتأثر بالشهادات وSOC والاستجابة للحوادث وشهادات القطاع المالي والحكومي.</p><a href="https://sa.indeed.com/career/cyber-security-analyst/salaries" target="_blank" rel="noopener">مصدر تنبيهات الرواتب ←</a></article>
+        <article class="salary-card"><span>مبتدئ → متوسط</span><h3>مهندس سحابة وDevOps</h3><strong>9,000 – 21,000 ر.س</strong><p>الرواتب ترتفع مع Kubernetes وTerraform وAWS/Azure وبناء منصات مؤسسية.</p><a href="https://www.glassdoor.com/Salaries/saudi-arabia-devops-engineer-salary-SRCH_IL.0,12_IN223_KO13,27.htm" target="_blank" rel="noopener">مؤشر Glassdoor ←</a></article>
+      </div>
+      <p class="salary-note">هذه مؤشرات سوق عامة وليست إحصاءً حكوميًا ملزمًا؛ قد تختلف البدلات والمكافآت والمنح والسكن والبصمة الضريبية وحجم الشركة. تحقق من عرض الوظيفة وأجره الأساسي والبدلات قبل التوقيع.</p>
     </section>
 
     <section class="section" id="market">
@@ -155,7 +173,7 @@
     </section>
 
     <section class="section" id="sources">
-      <div class="sources"><h2>المصادر الرسمية الموثوقة</h2><div class="source-grid">
+      <div class="sources" id="salary-sources"><h2>المصادر الرسمية والرواتب الموثوقة</h2><div class="source-grid">
         <div class="source"><strong>SDAIA / سدايا</strong><span>الاستراتيجية والسياسات والذكاء الاصطناعي</span><a href="https://sdaia.gov.sa/" target="_blank" rel="noopener">زيارة SDAIA ←</a></div>
         <div class="source"><strong>الهيئة الوطنية للأمن السيبراني</strong><span>أطر الأمن والوعي والمهارات الوطنية</span><a href="https://nca.gov.sa/" target="_blank" rel="noopener">زيارة NCA ←</a></div>
         <div class="source"><strong>المجموعة الرقمية الحكومية</strong><span>الرؤية الوطنية والدفع الرقمي والبنية الحكومية</span><a href="https://dga.gov.sa/" target="_blank" rel="noopener">زيارة DGA ←</a></div>
@@ -166,47 +184,108 @@
   <footer class="footer"><span>مسار تقني — دليل مهني سعودي</span><span>تاريخ مراجعة المحتوى: ديسمبر 2026</span></footer>
     <script>
       const plans = {
-        ai:{name:"الذكاء الاصطناعي وعلوم البيانات", weeks:[
-          ["أساس Python","مفاهيم، مكتبات NumPy وPandas","6 س"],
-          ["SQL والبيانات","تنظيف بيانات واستعلامات","8 س"],
-          ["تعلم آلي","نماذج تصنيف وتقييم","10 س"],
-          ["مشروع بيانات","دفتر عمل ونشر تقرير","12 س"]
-        ]},
-        software:{name:"هندسة البرمجيات", weeks:[
-          ["أساس البرمجة","حلقات ودوال وبنية بيانات","6 س"],
-          ["Git والويب","إصدارات وHTML/CSS/JavaScript","8 س"],
-          ["خدمة خلفية","API واختبارات وقواعد بيانات","10 س"],
-          ["مشروع كامل","واجهة + API + نشر","12 س"]
-        ]},
-        cyber:{name:"الأمن السيبراني", weeks:[
-          ["شبكات وLinux","TCP/IP وأوامر وأنظمة","6 س"],
-          ["أمن أساسيات","تهديدات وHardening والتشفير","8 س"],
-          ["SOC والتحليل","سجلات وتنبيهات واستجابة","10 س"],
-          ["مختبر دفاعي","محاكاة حادث وتقرير احترافي","12 س"]
-        ]},
-        cloud:{name:"السحابة والمنصات", weeks:[
-          ["Linux والشبكات","مفاهيم خوادم واتصالات","6 س"],
-          ["Git وCI/CD","أتمتة بناء واختبار ونشر","8 س"],
-          ["Docker والسحابة","حاويات وخدمات منصات","10 س"],
-          ["مشروع إنتاجي","بنية مراقبة ورفع تكلفة مرنة","12 س"]
-        ]}
+        ai:{
+          name:"الذكاء الاصطناعي وعلوم البيانات",
+          beginner:{duration:"8 ساعات / أسبوع", title:"أسس الذكاء الاصطناعي للمبتدئين", weeks:[
+            ["تعلم Python من الصفر","متغيرات، حلقات، دوال ومصادر","4 س"],
+            ["Python للبيانات","Pandas وNumPy وتنظيف ملف CSV","5 س"],
+            ["SQL والمخططات","استعلامات وتجميع بيانات بسيطة","5 س"],
+            ["أول مشروع تعلم آلي","تصنيف أساسي وتقرير نتائج","6 س"]
+          ]},
+          intermediate:{duration:"12 ساعة / أسبوع", title:"بناء نماذج الذكاء لمستوى متوسط", weeks:[
+            ["تنظيف بيانات متقدم","قيم مفقودة وخصائص وتقسيم بيانات","7 س"],
+            ["تعلم خوارزميات","Regression وTrees وCross-validation","8 س"],
+            ["تجريب النماذج","MLOps صغير، قياس ونقح نماذج","9 س"],
+            ["مشروع قائم على API","نموذج ومصادقة ونشر ودليل استخدام","10 س"]
+          ]},
+          advanced:{duration:"18 ساعة / أسبوع", title:"احتراف النماذج والذكاء الإنتاجي", weeks:[
+            ["تصميم تجربة ML","تقييم خط أساس وتجنب التسرب","10 س"],
+            ["Deep Learning وLLM","مراجعة هندسة وتركيز وPrompt patterns","12 س"],
+            ["تشغيل ونشر","Monitoring وMLOps وتوسع وتكلفة","14 س"],
+            ["مشروع بحثي أو SaaS","GitHub كامل واختبارات وتقارير أداء","15 س"]
+          ]}
+        },
+        software:{
+          name:"هندسة البرمجيات",
+          beginner:{duration:"8 ساعات / أسبوع", title:"أساس البرمجة للمبتدئين", weeks:[
+            ["منطق البرمجة","متغيرات، شروط وحلقات ودوال","4 س"],
+            ["Git وGitHub","تهيئة مستودع ورفع مشروع أول","5 س"],
+            ["HTML وCSS وJavaScript","صفحة متجاوبة وتفاعل مستخدم","6 س"],
+            ["مشروع واجهة كاملة","متطلبات وبناء واختبار ودعم جوال","7 س"]
+          ]},
+          intermediate:{duration:"12 ساعة / أسبوع", title:"تطوير تطبيقات لمستوى متوسط", weeks:[
+            ["JavaScript متقدم","الوحدات، الـDOM والـAsync","7 س"],
+            ["واجهة وتطبيقات","React أو Vue وأنماط مكونات","8 س"],
+            ["خدمة وبيانات","REST API وقواعد بيانات واختبارات","9 س"],
+            ["تطبيق كامل","واجهة وخلفية ونشر ومراقبة","10 س"]
+          ]},
+          advanced:{duration:"18 ساعة / أسبوع", title:"هندسة برمجيات جاهزة للإنتاج", weeks:[
+            ["Design Patterns","SOLID وarchitecture وClean Code","10 س"],
+            ["اختبار وضمان جودة","Unit وIntegration وE2E وتغطية","12 س"],
+            ["DevOps والتوسع","Docker وCI/CD وبنى سحابية","14 س"],
+            ["منتج متكامل","توثيق قياس وقدرة تحميل وأمان","16 س"]
+          ]}
+        },
+        cyber:{
+          name:"الأمن السيبراني",
+          beginner:{duration:"8 ساعات / أسبوع", title:"أسس الأمن السيبراني للمبتدئين", weeks:[
+            ["شبكات من الصفر","IP وTCP/IP وDNS وHTTP","4 س"],
+            ["Linux والأوامر","نظام ملفات وصلاحيات وسجل أخطاء","5 س"],
+            ["أمان أساسيات","تشفير كلمة مرور وكشف تهديدات","5 س"],
+            ["مختبر أولي","VirtualBox أو WSL وتوثيق الحادث","6 س"]
+          ]},
+          intermediate:{duration:"12 ساعة / أسبوع", title:"تحليل دفاعي لمستوى متوسط", weeks:[
+            ["أدلة وتحليل سجلات","Windows/Linux وSIEM الأساسي","7 س"],
+            ["SOC والتنبيهات","تصنيف أولويات وحوادث وتقرير","8 س"],
+            ["اختبار دفاعي","Hardening وفحص ثغرات ومسح قياسي","9 س"],
+            ["محاكاة حادث","Containment وEradication وLessons","10 س"]
+          ]},
+          advanced:{duration:"18 ساعة / أسبوع", title:"خبرة عالية في الأمن السيبراني", weeks:[
+            ["Threat Hunting","YARA، SIGMA ومؤشرات اختراق","10 س"],
+            ["Incident Response","Forensics وتحليل ذاكرة وسلسلة أدلة","12 س"],
+            ["Security Architecture","Zero Trust وIAM وتقوية بنية سحابية","14 س"],
+            ["سيناريو مؤسسي","Purple Team وتقرير قابل للتدقيق","16 س"]
+          ]}
+        },
+        cloud:{
+          name:"السحابة والمنصات",
+          beginner:{duration:"8 ساعات / أسبوع", title:"الأساس السحابي للمبتدئين", weeks:[
+            ["Linux أساسي","أوامر ومسارات وخدمات وملفات","4 س"],
+            ["شبكات سحابية","VPC وDNS وHTTPS والحواجز","5 س"],
+            ["Git وملفات إعداد","مستودع وإصدار وEnvironment","5 س"],
+            ["نشر أول تطبيق","Virtual Machine أو Hosting وثبات","6 س"]
+          ]},
+          intermediate:{duration:"12 ساعة / أسبوع", title:"DevOps والسحابة لمستوى متوسط", weeks:[
+            ["Docker والحاويات","Images وCompose والشبكات","7 س"],
+            ["CI/CD","سير عمل اختبارات وبناء ونشر","8 س"],
+            ["بنية سحابية","IAM وStorage وObservability","9 س"],
+            ["منصة صغيرة","نشر آمن مع مراقبة وتراجع","10 س"]
+          ]},
+          advanced:{duration:"18 ساعة / أسبوع", title:"منصة سحابية وDevOps متقدم", weeks:[
+            ["Kubernetes","Pods وServices وHelm وشبكات","10 س"],
+            ["Infrastructure as Code","Terraform وModules وState","12 س"],
+            ["Site Reliability","SLO وIncidents وCost وCapacity","14 س"],
+            ["منصة مؤسسية","GitOps وسياسات وأمان ومراقبة","16 س"]
+          ]}
+        }
       };
       let level="beginner";
       document.querySelectorAll(".level-pills button").forEach(button=>{
         button.addEventListener("click",()=>{
           document.querySelectorAll(".level-pills button").forEach(item=>item.classList.remove("active"));
           button.classList.add("active");level=button.dataset.level;
+          generatePlan();
         });
       });
       function generatePlan(){
         const track=document.getElementById("trackSelect").value;
         const plan=plans[track];
+        const levelPlan=plan[level];
         const consoleNames={ai:"مهندس ذكاء اصطناعي",software:"مهندس برمجيات",cyber:"محلل أمن سيبراني",cloud:"مهندس سحابة ومنصات"};
         document.getElementById("consoleTrack").textContent=consoleNames[track];
-        const levelName={beginner:"للمبتدئين",intermediate:"لمستوى متوسط",advanced:"لمستوى متقدم"}[level];
-        document.getElementById("planTitle").textContent=`خطة ${plan.name} ${levelName}`;
-        document.getElementById("planDuration").textContent=level==="beginner"?"10 ساعات / أسبوع":level==="intermediate"?"12 ساعة / أسبوع":"15 ساعة / أسبوع";
-        document.getElementById("weekList").innerHTML=plan.weeks.map((week,index)=>`
+        document.getElementById("planTitle").textContent=levelPlan.title;
+        document.getElementById("planDuration").textContent=levelPlan.duration;
+        document.getElementById("weekList").innerHTML=levelPlan.weeks.map((week,index)=>`
           <div class="week reveal" style="animation-delay:${index*.06}s">
             <div class="week-num">${index+1}</div>
             <div><strong>${week[0]}</strong><br><span>${week[1]}</span></div>
@@ -219,11 +298,11 @@
       const search=document.getElementById("universitySearch");
       let activeFilter="all";
       function filterUniversities(){
-        const query=search.value.trim().toLower();
+        const query=search.value.trim().toLowerCase();
         document.querySelectorAll(".university").forEach(card=>{
           const categories=card.dataset.category||"";
           const matchesFilter=activeFilter==="all"||categories.includes(activeFilter);
-          const matchesSearch=!query||card.textContent.toLower().includes(query);
+          const matchesSearch=!query||card.textContent.toLowerCase().includes(query);
           card.classList.toggle("hidden",!(matchesFilter&&matchesSearch));
         });
       }
