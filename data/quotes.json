@@ -1,0 +1,58 @@
+{
+  "updatedAt": "2026-12-13T00:30:26.746631+00:00",
+  "quotes": {
+    "AAPL": {
+      "price": 338.65,
+      "changePercent": -0.814,
+      "currency": "USD"
+    },
+    "NVDA": {
+      "price": 127.53,
+      "changePercent": 1.561,
+      "currency": "USD"
+    },
+    "MSFT": {
+      "price": 439.91,
+      "changePercent": -0.383,
+      "currency": "USD"
+    },
+    "AMZN": {
+      "price": 252.39,
+      "changePercent": 1.0,
+      "currency": "USD"
+    },
+    "GOOGL": {
+      "price": 268.85,
+      "changePercent": -1.151,
+      "currency": "USD"
+    },
+    "META": {
+      "price": 687.34,
+      "changePercent": 5.852,
+      "currency": "USD"
+    },
+    "TSLA": {
+      "price": 349.17,
+      "changePercent": 0.374,
+      "currency": "USD"
+    },
+    "AVGO": {
+      "price": 350.8,
+      "changePercent": 8.721,
+      "currency": "USD"
+    },
+    "2222.SA": {
+      "error": "HTTP Error 404: Not Found"
+    },
+    "LLY": {
+      "price": 1374.86,
+      "changePercent": 0.356,
+      "currency": "USD"
+    },
+    "^GSPC": {
+      "price": 7066.17,
+      "changePercent": 0.278,
+      "currency": "USD"
+    }
+  }
+}
