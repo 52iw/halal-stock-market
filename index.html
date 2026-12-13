@@ -362,17 +362,56 @@
         };
 
         async function loadQuote(symbol) {
+          if (!symbol.startsWith("^") && !symbol.endsWith(".SA")) {
+            try {
+              const controller = new AbortController();
+              const timeout = setTimeout(() => controller.abort(), 8000);
+              const nasdaqUrl = `https://api.nasdaq.com/api/quote/${encodeURIComponent(symbol)}/info?assetclass=stocks`;
+              const nasdaqResponse = await fetch(nasdaqUrl, {
+                headers: { "Accept": "application/json" },
+                signal: controller.signal
+              });
+              clearTimeout(timeout);
+              if (nasdaqResponse.ok) {
+                const quote = await nasdaqResponse.json();
+                const data = quote.data?.primaryData;
+                if (data?.lastSalePrice) {
+                  const price = Number(String(data.lastSalePrice).replace(/[^0-9.-]/g, ""));
+                  const change = Number(String(data.percentageChange).replace(/[^0-9.-]/g, ""));
+                  if (Number.isFinite(price)) {
+                    return {
+                      meta: {
+                        symbol,
+                        currency: "USD",
+                        regularMarketPrice: price,
+                        regularMarketChangePercent: change
+                      }
+                    };
+                  }
+                }
+              }
+            } catch (error) {
+              // Fall back to Yahoo when Nasdaq is blocked or unavailable.
+            }
+          }
+
           let payload;
           try {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 8000);
             const proxyResponse = await fetch(`/api/quote?symbol=${encodeURIComponent(symbol)}`);
+            clearTimeout(timeout);
             if (proxyResponse.ok) payload = await proxyResponse.json();
           } catch (error) {
             payload = null;
           }
 
           if (!payload) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 8000);
             const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=5d`;
-            const response = await fetch(yahooUrl);
+            const response = await fetch(yahooUrl, { signal: controller.signal });
+            clearTimeout(timeout);
             if (!response.ok) throw new Error(`تعذر جلب ${symbol}`);
             payload = await response.json();
           }
@@ -449,6 +488,15 @@
         }
 
         loadMarketData();
+        setTimeout(() => {
+          const marketStatus = document.getElementById("dataStatus");
+          if (marketStatus && marketStatus.textContent.includes("تحميل")) {
+            marketStatus.textContent = "انتهت مهلة الاتصال بمصدر السوق المباشر.";
+          }
+          document.querySelectorAll(".live-price").forEach((item) => {
+            if (item.textContent === "تحميل...") item.textContent = "غير متاح";
+          });
+        }, 18000);
       </script>
 </body>
 </html>
