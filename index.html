@@ -402,49 +402,51 @@
         }
 
         async function loadMarketData() {
-          const symbols = ["AAPL", "NVDA", "MSFT", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "2222.SA", "LLY", "^GSPC"];
-          let successCount = 0;
+          const status = document.getElementById("dataStatus");
+          try {
+            const response = await fetch(`./data/quotes.json?v=${Date.now()}`);
+            if (!response.ok) throw new Error("تعذر قراءة ملف الأسعار");
+            const data = await response.json();
+            let successCount = 0;
 
-          await Promise.all(symbols.map(async (symbol) => {
-            try {
-              const chart = await loadQuote(symbol);
+            Object.entries(data.quotes || {}).forEach(([symbol, quote]) => {
+              if (!quote || typeof quote.price !== "number") return;
+              const elements = document.querySelectorAll(`[data-symbol="${CSS.escape(symbol)}"]`);
+              elements.forEach((element) => {
+                const priceElement = element.querySelector(".live-price, .price strong");
+                const changeElement = element.querySelector(".live-change, .price span");
+                const currency = quote.currency === "SAR" ? "SAR" : "USD";
+                if (priceElement) priceElement.textContent = toAmount(quote.price, currency);
+                if (changeElement && typeof quote.changePercent === "number") {
+                  const text = `${quote.changePercent >= 0 ? "+" : ""}${quote.changePercent.toFixed(2)}%`;
+                  changeElement.textContent = text;
+                  changeElement.classList.toggle("gain", quote.changePercent >= 0);
+                  changeElement.classList.toggle("loss", quote.changePercent < 0);
+                }
+              });
               successCount++;
-              if (symbol === "^GSPC") {
-                const meta = chart.meta;
-                const change = meta.regularMarketChangePercent;
-                const price = meta.regularMarketPrice;
-                document.getElementById("marketPrice").textContent = toAmount(price, meta.currency || "USD");
-                if (typeof change === "number") {
-                  document.getElementById("marketChange").textContent = `${change >= 0 ? "+" : ""}${change.toFixed(2)}%`;
-                }
-                const closes = chart.indicators?.quote?.[0]?.close?.filter((value) => typeof value === "number");
-                if (closes?.length > 1) {
-                  const min = Math.min(...closes);
-                  const max = Math.max(...closes);
-                  const range = max - min || 1;
-                  const points = closes.map((value, index) =>
-                    `${(index / (closes.length - 1)) * 300},${118 - ((value - min) / range) * 108}`
-                  ).join(" L");
-                  document.getElementById("marketPath").setAttribute("d", `M${points}`);
-                }
-              } else {
-                applyQuote(chart);
-              }
-            } catch (error) {
-              const element = document.querySelector(`[data-symbol="${CSS.escape(symbol)}"]`);
-              if (element) {
-                element.querySelectorAll(".live-price, .price strong").forEach((item) => item.textContent = "غير متاح");
-                element.querySelectorAll(".live-change, .price span").forEach((item) => item.textContent = "--");
+            });
+
+            const sp = data.quotes?.["^GSPC"];
+            if (sp && typeof sp.price === "number") {
+              document.getElementById("marketPrice").textContent = toAmount(sp.price, "USD");
+              if (typeof sp.changePercent === "number") {
+                document.getElementById("marketChange").textContent =
+                  `${sp.changePercent >= 0 ? "+" : ""}${sp.changePercent.toFixed(2)}%`;
               }
             }
-          }));
 
-          const status = document.getElementById("dataStatus");
-          if (successCount > 0) {
-            const now = new Intl.DateTimeFormat("ar-SA", { hour: "2-digit", minute: "2-digit" }).format(new Date());
-            status.textContent = `تم التحديث مباشرة في ${now} من Yahoo Finance. قد تتأخر الأسعار بحسب وقت السوق أو توفر المصدر. راجع منصة التداول قبل اتخاذ قرار استثماري.`;
-          } else {
-            status.textContent = "تعذر الاتصال بمصدر الأسعار المباشرة حالياً. يرجى إعادة المحاولة أو مراجعة منصة تداول موثوقة.";
+            if (successCount) {
+              const updated = data.updatedAt
+                ? new Intl.DateTimeFormat("ar-SA", { dateStyle: "medium", timeStyle: "short" }).format(new Date(data.updatedAt))
+                : "غير محدد";
+              status.textContent = `آخر تحديث للسوق: ${updated}. البيانات مجدولة من Yahoo Finance وقد تتأخر عن جلسة التداول.`;
+            } else {
+              status.textContent = "لا تتوفر بيانات أسعار صالحة حالياً.";
+            }
+          } catch (error) {
+            status.textContent = "تعذر قراءة بيانات السوق المحدثة. تحقق من الاتصال ثم أعد تحميل الصفحة.";
+            document.querySelectorAll(".live-price").forEach((element) => element.textContent = "غير متاح");
           }
         }
 
