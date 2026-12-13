@@ -38,6 +38,11 @@
     .domain.hidden,.university.hidden,.role.hidden{display:none}.copyable{cursor:pointer}.copyable:hover{color:var(--green)}
     @keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
     .reveal{animation:reveal .55s ease both}.hero h1,.hero p,.hero-actions{animation:reveal .65s ease both}.hero p{animation-delay:.08s}.hero-actions{animation-delay:.16s}
+    .hero{isolation:isolate}.hero::after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(207,230,106,.12);border-radius:50%;left:-170px;bottom:-310px;box-shadow:0 0 0 55px rgba(207,230,106,.025),0 0 0 110px rgba(207,230,106,.018)}.hero-copy{position:relative}.hero-copy::before{content:"";position:absolute;width:54px;height:4px;border-radius:4px;background:var(--lime);top:44px;right:52px}.hero h1{max-width:650px}.hero h1 span{color:var(--lime)}
+    .career-console{position:absolute;left:38px;top:58px;width:min(520px,43%);height:300px;z-index:4;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(12,45,32,.72);box-shadow:0 30px 70px rgba(5,28,18,.32);backdrop-filter:blur(14px);padding:18px;direction:ltr}.console-bar{display:flex;align-items:center;justify-content:space-between;height:28px;margin-bottom:14px}.console-dots{display:flex;gap:6px}.console-dots i{width:8px;height:8px;border-radius:50%;background:#87978e}.console-dots i:first-child{background:#e6bd78}.console-dots i:nth-child(2){background:#b4cf70}.console-dots i:nth-child(3){background:#77a29a}.console-bar span{color:#9eb1a6;font-family:"DM Sans";font-size:10px}
+    .console-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;height:238px}.console-card{border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.055);padding:14px}.console-card.large{direction:rtl}.console-card.large small{display:block;color:#b9c9c1;font-size:10px}.console-card.large h3{font-size:17px;margin:8px 0 12px;color:white}.skill-meter{display:grid;gap:8px}.skill-meter div{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;color:#c9d6d0;font-size:9px}.skill-meter i{height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}.skill-meter i::before{content:"";display:block;width:var(--v);height:100%;border-radius:5px;background:var(--lime)}
+    .command-card{direction:rtl}.command-card small{color:#a9bbb2;font-size:9px}.command-line{margin-top:14px;font-family:"DM Sans";font-size:10px;color:#eaf1ed}.command-line b{color:var(--lime)}.terminal-output{margin-top:18px;color:#aebeb5;font-size:9px;line-height:2}.terminal-output span{color:var(--lime)}
+    .trust-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;border:1px solid var(--line);border-radius:16px;background:white;padding:12px 16px}.trust-strip strong{font-size:12px}.source-pills{display:flex;gap:7px}.source-pills span{border-radius:18px;background:#eff3ee;color:#617069;font-size:10px;font-weight:800;padding:7px 9px}
     @media(max-width:1050px){header,main{padding-right:24px;padding-left:24px}nav{display:none}.hero{grid-template-columns:1fr}.network{display:none}.stats,.role-grid{grid-template-columns:repeat(2,1fr)}.track-grid,.university-grid{grid-template-columns:1fr}.source-grid{grid-template-columns:repeat(2,1fr)}.domain-grid{grid-template-columns:1fr}}
     @media(max-width:700px){header{height:68px;padding:0 16px}.header-actions button:first-child{display:none}main{padding:18px 16px 40px}.hero{min-height:500px}.hero-copy{padding:32px 24px}.hero h1{font-size:44px}.stats,.role-grid,.source-grid{grid-template-columns:1fr}.roadmap-list{grid-template-columns:repeat(2,1fr)}.domain-grid{grid-template-columns:1fr}.section-head{align-items:start}.footer{padding-right:16px;padding-left:16px}}
   </style>
@@ -52,11 +57,21 @@
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow">دليل مهني سعودي موثّق</div>
-        <h1>ابدأ مسارك في التقنية بوضوح</h1>
+        <h1>ابدأ مسارك في التقنية <span>بوضوح واحتراف</span></h1>
         <p>فهم عملي لأهم مجالات الذكاء الاصطناعي والبرمجة والأمن السيبراني، مع الفرص الوظيفية، مهارات الخبرة، ومسار الجامعات في المملكة العربية السعودية.</p>
         <div class="hero-actions"><button class="lime" onclick="document.querySelector('#domains').scrollIntoView({behavior:'smooth'})">استكشف التخصصات</button><button class="ghost" onclick="document.querySelector('#sources').scrollIntoView({behavior:'smooth'})">شاهد المصادر</button></div>
       </div>
-      <div class="network"><div class="orbit"></div><div class="orbit o2"></div><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i><i class="node n4"></i><i class="node n5"></i></div>
+      <div class="network">
+        <div class="career-console">
+          <div class="console-bar"><div class="console-dots"><i></i><i></i><i></i></div><span>CAREER_COCKPIT.SA</span></div>
+          <div class="console-grid">
+            <div class="console-card large"><small>مسارك المقترح</small><h3 id="consoleTrack">مهندس ذكاء اصطناعي</h3><div class="skill-meter">
+              <div>Python<i style="--v:92%"></i></div><div>Data / ML<i style="--v:84%"></i></div><div>Cloud<i style="--v:68%"></i></div><div>Portfolio<i style="--v:76%"></i></div>
+            </div></div>
+            <div class="console-card command-card"><small>جاهزية المسار</small><div class="command-line"><b>$</b> scan-skills</div><div class="terminal-output">✓ أساسيات البرمجة<br><span>✓</span> مشاريع عملية<br><span>✓</span> تعلم مستمر<br>→ جاهزية سوقية</div></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="stats" aria-label="إطارات رسمية سعودية">
@@ -65,6 +80,11 @@
       <div class="stat"><strong>+6</strong><span>فئات جامعية بارزة في التقنية</span><em>برامج وباحثون سعوديون</em></div>
       <div class="stat"><strong>موثّق</strong><span>المعلومات مرتبطة بمصادر رسمية</span><em>روابط مباشرة للجهات</em></div>
     </section>
+
+    <div class="trust-strip" aria-label="مصادر وبيانات موثوقة">
+      <strong>معلومات مبنية على جهات رسمية سعودية وبروابط مباشرة</strong>
+      <div class="source-pills"><span>SDAIA</span><span>NCA</span><span>DGA</span><span>Vision 2030</span></div>
+    </div>
 
     <section class="section" id="path-finder">
       <div class="section-head"><div><h2>اكتشف مسارك خلال دقيقة</h2><p>أجب باختيارين فقط واحصل على خطة تعلم أولية قابلة للتعديل</p></div></div>
@@ -181,6 +201,8 @@
       function generatePlan(){
         const track=document.getElementById("trackSelect").value;
         const plan=plans[track];
+        const consoleNames={ai:"مهندس ذكاء اصطناعي",software:"مهندس برمجيات",cyber:"محلل أمن سيبراني",cloud:"مهندس سحابة ومنصات"};
+        document.getElementById("consoleTrack").textContent=consoleNames[track];
         const levelName={beginner:"للمبتدئين",intermediate:"لمستوى متوسط",advanced:"لمستوى متقدم"}[level];
         document.getElementById("planTitle").textContent=`خطة ${plan.name} ${levelName}`;
         document.getElementById("planDuration").textContent=level==="beginner"?"10 ساعات / أسبوع":level==="intermediate"?"12 ساعة / أسبوع":"15 ساعة / أسبوع";
