@@ -1,501 +1,223 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سُوق — الاستثمار الواعي</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مسار — الذكاء الاصطناعي والبرمجة والأمن السيبراني في السعودية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=DM+Sans:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --ink: #151916;
-      --muted: #747b76;
-      --line: #e7eae7;
-      --paper: #f7f8f5;
-      --green: #1f6947;
-      --green-dark: #17533a;
-      --lime: #dff36b;
-      --red: #bb554d;
-      --white: #fff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: "Tajawal", sans-serif;
-      overflow-x: hidden;
-    }
-    button, input { font: inherit; }
-    .shell { max-width: 1440px; margin: auto; }
-    header {
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 54px;
-      background: rgba(247,248,245,.92);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: var(--lime); display: grid; place-items: center;
-      transform: rotate(-8deg);
-    }
-    .brand-mark svg { width: 22px; transform: rotate(8deg); }
-    nav { display: flex; gap: 34px; align-items: center; }
-    nav a { color: #606762; text-decoration: none; font-weight: 700; font-size: 15px; }
-    nav a.active { color: var(--ink); }
-    .header-actions { display: flex; align-items: center; gap: 12px; direction: ltr; }
-    .icon-btn, .profile-btn {
-      border: 1px solid var(--line); background: var(--white); color: var(--ink);
-      cursor: pointer;
-    }
-    .icon-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; }
-    .profile-btn {
-      height: 42px; border-radius: 22px; padding: 4px 13px 4px 5px;
-      display: flex; align-items: center; gap: 8px; direction: rtl;
-    }
-    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #f0cc9d; display: grid; place-items: center; font-size: 12px; }
-
-    main { padding: 38px 54px 54px; }
-    .top-row { display: grid; grid-template-columns: 1.65fr .85fr; gap: 24px; }
-    .hero {
-      min-height: 300px; border-radius: 22px; background: var(--green);
-      position: relative; overflow: hidden; color: white;
-      display: flex; align-items: flex-end; padding: 38px;
-    }
-    .hero::before {
-      content: ""; position: absolute; inset: 0;
-      background:
-        radial-gradient(circle at 82% 30%, rgba(223,243,107,.16) 0 2px, transparent 3px),
-        linear-gradient(135deg, transparent 45%, rgba(255,255,255,.035) 45%);
-      background-size: 27px 27px, 100% 100%;
-    }
-    .orb {
-      position: absolute; width: 270px; height: 270px; border-radius: 50%;
-      left: 38px; top: -55px;
-      background: radial-gradient(circle at 55% 45%, #4a9271 0 22%, #2b7654 23% 44%, #236746 45% 64%, #1c5b3f 65%);
-      box-shadow: inset 22px -18px 50px rgba(0,0,0,.12);
-      opacity: .95;
-    }
-    .orb::after {
-      content: ""; position: absolute; width: 96px; height: 96px; border: 1px solid rgba(223,243,107,.38);
-      border-radius: 50%; right: 18px; top: 49px;
-    }
-    .hero-content { position: relative; z-index: 2; max-width: 58%; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--lime); font-size: 13px; font-weight: 800; margin-bottom: 12px; }
-    .eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--lime); border-radius: 50%; }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 3vw, 43px); line-height: 1.25; letter-spacing: -.8px; }
-    .hero p { margin: 0 0 22px; color: #d4e2da; line-height: 1.8; max-width: 480px; }
-    .cta { border: 0; background: var(--lime); color: #1b382b; height: 46px; border-radius: 12px; padding: 0 18px; font-weight: 800; cursor: pointer; }
-    .hero-stats {
-      position: absolute; left: 38px; bottom: 35px; z-index: 3;
-      direction: ltr; display: grid; grid-template-columns: repeat(2, 112px); gap: 12px;
-    }
-    .hero-stat { border-right: 1px solid rgba(255,255,255,.18); padding-right: 14px; }
-    .hero-stat strong { display: block; font-family: "DM Sans"; font-size: 20px; direction: ltr; }
-    .hero-stat span { color: #c7d9cf; font-size: 11px; }
-
-    .side-card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
-    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .card-head h3 { margin: 0; font-size: 17px; }
-    .period { color: var(--muted); direction: ltr; font-size: 12px; font-family: "DM Sans"; }
-    .market-line { position: relative; height: 128px; direction: ltr; margin: 4px 0 12px; }
-    .market-line svg { width: 100%; height: 100%; overflow: visible; }
-    .market-grid { position: absolute; inset: 0; background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 32px); }
-    .market-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .summary-item { background: var(--paper); border-radius: 12px; padding: 11px 12px; }
-    .summary-item span { display: block; color: var(--muted); font-size: 11px; }
-    .summary-item strong { font-family: "DM Sans"; direction: ltr; display: block; margin-top: 4px; }
-    .gain { color: var(--green); }
-
-    .section { margin-top: 38px; }
-    .section-title { display: flex; align-items: end; justify-content: space-between; margin-bottom: 16px; }
-    .section-title h2 { margin: 0; font-size: 22px; }
-    .section-title a { color: var(--green); text-decoration: none; font-size: 13px; font-weight: 800; }
-    .stock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .stock-card {
-      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
-      padding: 16px; cursor: pointer; transition: .22s ease;
-    }
-    .stock-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(30,55,43,.08); }
-    .stock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .company { display: flex; align-items: center; gap: 10px; direction: rtl; }
-    .logo { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-family: "DM Sans"; font-weight: 800; font-size: 13px; }
-    .logo.apple { background: #181b19; color: #fff; }
-    .logo.nvidia { background: #76b900; color: #fff; }
-    .logo.microsoft { background: #eef3fa; color: #557bb7; }
-    .logo.saudi { background: #e6f1eb; color: #1f6947; }
-    .company-name strong { display: block; font-size: 14px; }
-    .company-name span { color: var(--muted); font-family: "DM Sans"; font-size: 11px; direction: ltr; display: block; }
-    .halal { color: var(--green); background: #edf6ef; border-radius: 20px; padding: 5px 8px; font-size: 10px; font-weight: 800; }
-    .stock-bottom { display: flex; align-items: flex-end; justify-content: space-between; direction: ltr; }
-    .price strong { display: block; direction: ltr; text-align: right; font-family: "DM Sans"; font-size: 19px; }
-    .price span { display: block; text-align: right; font-family: "DM Sans"; font-size: 11px; margin-top: 3px; }
-    .mini { width: 82px; height: 38px; }
-    .mini path { fill: none; stroke: var(--green); stroke-width: 2.2; }
-
-    .insights { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; }
-    .learn-card {
-      min-height: 210px; border-radius: 18px; background: #f0c66c;
-      display: grid; grid-template-columns: 1.2fr .8fr; overflow: hidden;
-    }
-    .learn-copy { padding: 28px; position: relative; z-index: 2; }
-    .learn-copy span { font-size: 12px; font-weight: 800; }
-    .learn-copy h3 { margin: 10px 0 8px; font-size: 24px; }
-    .learn-copy p { color: #65552f; font-size: 13px; line-height: 1.7; max-width: 430px; }
-    .learn-art { position: relative; }
-    .coin {
-      position: absolute; width: 145px; height: 145px; border-radius: 50%;
-      left: 26px; bottom: -36px; background: linear-gradient(145deg,#ffe29a,#dda348);
-      box-shadow: inset -14px -12px 28px rgba(122,78,20,.16), 0 12px 30px rgba(99,67,21,.12);
-    }
-    .coin::before { content: "$"; position: absolute; inset: 29px; border-radius: 50%; border: 2px solid rgba(121,83,33,.28); display: grid; place-items: center; font-family: "DM Sans"; font-size: 52px; color: #956d32; }
-    .guide-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-    .guide-list { display: grid; gap: 10px; }
-    .guide-item { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
-    .guide-item:last-child { border: 0; }
-    .guide-num { width: 34px; height: 34px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; color: var(--green); font-family: "DM Sans"; font-weight: 800; }
-    .guide-item div strong { display: block; font-size: 13px; }
-    .guide-item div span { color: var(--muted); font-size: 11px; }
-    .top-table {
-      overflow: hidden;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-    }
-    .table-head, .table-row {
-      display: grid;
-      grid-template-columns: 46px 2fr 1fr 1.2fr 1.1fr 1fr;
-      align-items: center;
-      padding: 0 18px;
-      direction: rtl;
-    }
-    .table-head {
-      height: 48px;
-      color: var(--muted);
-      background: #fafbf9;
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .table-row {
-      min-height: 68px;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-    }
-    .table-row:last-child { border-bottom: 0; }
-    .table-row:hover { background: #fbfcf9; }
-    .rank {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--paper);
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-family: "DM Sans";
-    }
-    .table-company { display: flex; align-items: center; gap: 10px; }
-    .table-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-family: "DM Sans";
-      font-weight: 800;
-    }
-    .table-logo.amazon { background: #fff1d7; color: #b87018; }
-    .table-logo.google { background: #edf3ff; color: #4285f4; }
-    .table-logo.meta { background: #edf1ff; color: #2367e8; }
-    .table-logo.tesla { background: #fdebec; color: #b94646; }
-    .table-logo.broadcom { background: #e9f1f5; color: #355f75; }
-    .table-logo.eli { background: #f1eee2; color: #6d622f; }
-    .loss { color: var(--red); }
-    .market-note {
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.7;
-      margin: 12px 4px 0;
-    }
-
-    @media (max-width: 1050px) {
-      header, main { padding-right: 28px; padding-left: 28px; }
-      nav { display: none; }
-      .top-row { grid-template-columns: 1fr; }
-      .stock-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 700px) {
-      header { height: 68px; padding: 0 16px; }
-      main { padding: 20px 16px 40px; }
-      .profile-btn span:last-child { display: none; }
-      .hero { min-height: 390px; align-items: flex-end; padding: 24px; }
-      .hero-content { max-width: 100%; }
-      .orb { width: 210px; height: 210px; left: 50%; transform: translateX(-50%); top: -70px; }
-      .hero-stats { left: 24px; bottom: 28px; display: none; }
-      .stock-grid { grid-template-columns: 1fr; }
-      .insights { grid-template-columns: 1fr; }
-      .learn-card { grid-template-columns: 1fr .5fr; }
-      .top-table { overflow-x: auto; }
-      .table-head, .table-row { width: 720px; }
-    }
+    :root{--ink:#111714;--muted:#69716d;--paper:#f4f6f2;--white:#fff;--line:#dde3dc;--green:#174d38;--lime:#cfe66a;--blue:#376dc5;--cyan:#8acbd1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Tajawal",sans-serif;color:var(--ink);background:var(--paper)}button,a{font:inherit}
+    header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;background:rgba(244,246,242,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}
+    .brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:900}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:20px}
+    nav{display:flex;gap:28px}nav a{color:#606963;text-decoration:none;font-size:14px;font-weight:700}nav a.active{color:var(--ink)}
+    .header-actions{direction:ltr;display:flex;gap:8px}.header-actions button{height:42px;border-radius:22px;border:1px solid var(--line);background:white;padding:0 16px;font-weight:800}.header-actions .primary{background:var(--lime);border:0}
+    main{max-width:1380px;margin:auto;padding:36px 44px 64px}.hero{min-height:430px;border-radius:26px;background:var(--green);color:white;overflow:hidden;display:grid;grid-template-columns:52% 48%;position:relative}
+    .hero-copy{padding:52px;z-index:2}.eyebrow{color:var(--lime);font-size:12px;font-weight:900;letter-spacing:.8px}.hero h1{font-size:clamp(42px,5vw,68px);line-height:1.08;margin:14px 0;letter-spacing:-2px}.hero p{max-width:560px;color:#d5e2da;line-height:1.9;margin:0 0 26px}
+    .hero-actions{display:flex;gap:10px}.hero-actions button{height:48px;border-radius:24px;padding:0 18px;font-weight:900;cursor:pointer}.hero-actions .lime{background:var(--lime);border:0;color:var(--green)}.hero-actions .ghost{background:transparent;border:1px solid rgba(255,255,255,.24);color:white}
+    .network{position:relative;overflow:hidden}.network::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#6b9d86 0 8%,#2a7254 9% 25%,#205d43 26% 44%,transparent 45%);left:42px;top:28px;box-shadow:0 0 80px rgba(207,230,106,.12)}
+    .node{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 18px var(--lime);animation:pulse 2.8s infinite}.n1{right:22%;top:26%}.n2{right:52%;top:18%;animation-delay:.5s}.n3{right:68%;top:58%;animation-delay:.9s}.n4{right:29%;top:70%;animation-delay:1.3s}.n5{right:43%;top:42%;animation-delay:.7s}
+    .orbit{position:absolute;border:1px solid rgba(207,230,106,.18);border-radius:50%;left:90px;top:74px;width:270px;height:270px}.orbit.o2{width:210px;height:210px;left:120px;top:104px}
+    @keyframes pulse{50%{transform:scale(1.8);opacity:.55}}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.stat strong{display:block;font-family:"DM Sans";font-size:26px}.stat span{color:var(--muted);font-size:12px}.stat em{font-style:normal;color:var(--green);font-size:11px}
+    .section{margin-top:52px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}.section-head h2{margin:0;font-size:30px}.section-head p{margin:0;color:var(--muted);font-size:12px}.section-head a{color:var(--green);text-decoration:none;font-weight:800;font-size:13px}
+    .domain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.domain{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;min-height:230px}.domain-top{display:flex;justify-content:space-between;align-items:center}.domain-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px}.ai{background:#edf3ff}.code{background:#edf7ef}.security{background:#fff1e8}.domain h3{margin:18px 0 8px;font-size:20px}.domain p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}.domain ul{margin:12px 0 0;padding:0 18px 0 0;color:#4d5a53;font-size:12px;line-height:1.9}
+    .track-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.roadmap,.market{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}.roadmap-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.step{border-right:2px solid var(--line);padding-right:14px}.step-num{width:30px;height:30px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--green);font-family:"DM Sans";font-weight:800}.step h4{margin:10px 0 5px;font-size:14px}.step p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+    .demand-list{display:grid;gap:8px}.demand-item{display:grid;grid-template-columns:1fr 64px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.demand-item:last-child{border:0}.demand-item strong{font-size:13px}.demand-item span{font-family:"DM Sans";direction:ltr;text-align:left;font-size:12px}.bar{height:6px;border-radius:5px;background:var(--line);grid-column:1/-1;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:5px}
+    .role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.role{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.role code{font-family:"DM Sans";font-size:11px;color:var(--blue)}.role h3{font-size:16px;margin:8px 0}.role p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}.role .tag{display:inline-block;margin-top:12px;background:#eff4ef;color:var(--green);border-radius:12px;padding:5px 8px;font-size:10px;font-weight:800}
+    .university-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.university{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.uni-top{display:flex;align-items:center;gap:10px}.uni-logo{width:40px;height:40px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-weight:900}.university h3{font-size:15px;margin:0}.university p{color:var(--muted);font-size:12px;line-height:1.7}.university a{color:var(--green);font-size:12px;font-weight:800;text-decoration:none}
+    .sources{background:var(--ink);color:white;border-radius:20px;padding:28px}.sources h2{margin:0 0 16px}.source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.source{border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:14px}.source strong{display:block;font-size:13px}.source span{display:block;color:#abb7af;font-size:11px;margin:5px 0}.source a{color:var(--lime);text-decoration:none;font-size:11px;font-weight:800}
+    .note{margin-top:14px;color:#abb7af;font-size:11px;line-height:1.7}.footer{display:flex;justify-content:space-between;padding:22px 44px 10px;max-width:1380px;margin:auto;color:var(--muted);font-size:11px}
+    .planner{display:grid;grid-template-columns:.82fr 1.18fr;gap:14px}.planner-form,.planner-result{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}
+    .planner-form label{display:block;color:#4c5751;font-size:12px;font-weight:800;margin:14px 0 7px}.planner-form select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:#fafbf9;color:var(--ink);padding:0 12px;font:inherit}.level-pills{display:flex;gap:8px}.level-pills button{flex:1;height:42px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--muted);cursor:pointer;font-weight:800}.level-pills button.active{background:var(--green);color:white;border-color:var(--green)}.generate{width:100%;height:48px;border:0;border-radius:12px;background:var(--lime);color:var(--green);font-weight:900;margin-top:16px;cursor:pointer}
+    .plan-top{display:flex;justify-content:space-between;align-items:center}.plan-top h3{margin:0;font-size:18px}.plan-badge{border-radius:20px;background:#edf5ef;color:var(--green);padding:7px 10px;font-size:10px;font-weight:900}.week-list{display:grid;gap:8px;margin-top:16px}.week{display:grid;grid-template-columns:46px 1fr auto;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px}.week-num{width:34px;height:34px;border-radius:10px;background:var(--paper);display:grid;place-items:center;color:var(--green);font-family:"DM Sans";font-weight:800}.week strong{font-size:13px}.week span{color:var(--muted);font-size:11px}.week small{direction:ltr;font-family:"DM Sans";color:var(--green)}
+    .search-box{display:flex;gap:8px;max-width:580px}.search-box input{flex:1;height:48px;border:1px solid var(--line);border-radius:24px;background:white;padding:0 18px;font:inherit;outline:none}.search-box input:focus{border-color:#91a99c}.search-box button{width:48px;height:48px;border:0;border-radius:50%;background:var(--green);color:white;cursor:pointer}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filter{border:1px solid var(--line);border-radius:20px;background:white;color:var(--muted);padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}.filter.active{background:var(--green);color:white;border-color:var(--green)}
+    .domain.hidden,.university.hidden,.role.hidden{display:none}.copyable{cursor:pointer}.copyable:hover{color:var(--green)}
+    @keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .reveal{animation:reveal .55s ease both}.hero h1,.hero p,.hero-actions{animation:reveal .65s ease both}.hero p{animation-delay:.08s}.hero-actions{animation-delay:.16s}
+    @media(max-width:1050px){header,main{padding-right:24px;padding-left:24px}nav{display:none}.hero{grid-template-columns:1fr}.network{display:none}.stats,.role-grid{grid-template-columns:repeat(2,1fr)}.track-grid,.university-grid{grid-template-columns:1fr}.source-grid{grid-template-columns:repeat(2,1fr)}.domain-grid{grid-template-columns:1fr}}
+    @media(max-width:700px){header{height:68px;padding:0 16px}.header-actions button:first-child{display:none}main{padding:18px 16px 40px}.hero{min-height:500px}.hero-copy{padding:32px 24px}.hero h1{font-size:44px}.stats,.role-grid,.source-grid{grid-template-columns:1fr}.roadmap-list{grid-template-columns:repeat(2,1fr)}.domain-grid{grid-template-columns:1fr}.section-head{align-items:start}.footer{padding-right:16px;padding-left:16px}}
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header>
-      <div class="brand">
-        <div class="brand-mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>
-        </div>
-        سُوق
+  <header>
+    <div class="brand"><div class="brand-mark">M</div>مسار تقني</div>
+    <nav><a class="active" href="#">الرئيسية</a><a href="#domains">التخصصات</a><a href="#market">سوق العمل</a><a href="#universities">الجامعات</a><a href="#sources">المصادر</a></nav>
+    <div class="header-actions"><button>EN</button><button class="primary">خطة التعلم</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">دليل مهني سعودي موثّق</div>
+        <h1>ابدأ مسارك في التقنية بوضوح</h1>
+        <p>فهم عملي لأهم مجالات الذكاء الاصطناعي والبرمجة والأمن السيبراني، مع الفرص الوظيفية، مهارات الخبرة، ومسار الجامعات في المملكة العربية السعودية.</p>
+        <div class="hero-actions"><button class="lime" onclick="document.querySelector('#domains').scrollIntoView({behavior:'smooth'})">استكشف التخصصات</button><button class="ghost" onclick="document.querySelector('#sources').scrollIntoView({behavior:'smooth'})">شاهد المصادر</button></div>
       </div>
-      <nav>
-        <a class="active" href="#">الرئيسية</a>
-        <a href="#markets">الأسواق</a>
-        <a href="#companies">الشركات</a>
-        <a href="#top-companies">توب الشركات</a>
-      </nav>
-      <div class="header-actions">
-        <button class="icon-btn" aria-label="الإشعارات">♢</button>
-        <button class="profile-btn"><span class="avatar">خ</span><span>حسابي</span></button>
-      </div>
-    </header>
+      <div class="network"><div class="orbit"></div><div class="orbit o2"></div><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i><i class="node n4"></i><i class="node n5"></i></div>
+    </section>
 
-    <main>
-      <div class="top-row">
-        <section class="hero">
-          <div class="orb"></div>
-          <div class="hero-content">
-            <div class="eyebrow">نظرة سوق اليوم</div>
-            <h1>استثمر بوعي، وابنِ مستقبلك</h1>
-            <p>تابع أهم الأسواق والشركات العالمية، وافهم أساسيات الاستثمار المتوافق مع مبادئ الشريعة الإسلامية.</p>
-            <button class="cta" onclick="document.querySelector('#companies').scrollIntoView({behavior:'smooth'})">استكشف الأسواق</button>
-          </div>
-          <div class="hero-stats">
-            <div class="hero-stat"><strong>18,240</strong><span>ساعة تداول نشطة</span></div>
-            <div class="hero-stat"><strong>+12.8%</strong><span>نمو هذا العام</span></div>
-          </div>
-        </section>
+    <section class="stats" aria-label="إطارات رسمية سعودية">
+      <div class="stat"><strong>3</strong><span>مسارات مهنية أساسية</span><em>AI · Software · Cyber</em></div>
+      <div class="stat"><strong>2030</strong><span>الاتجاه الوطني للتحول الرقمي</span><em>رؤية المملكة</em></div>
+      <div class="stat"><strong>+6</strong><span>فئات جامعية بارزة في التقنية</span><em>برامج وباحثون سعوديون</em></div>
+      <div class="stat"><strong>موثّق</strong><span>المعلومات مرتبطة بمصادر رسمية</span><em>روابط مباشرة للجهات</em></div>
+    </section>
 
-        <aside class="side-card" id="markets">
-          <div class="card-head"><h3>مؤشر الأسواق</h3><span class="period">Today</span></div>
-          <div class="market-line">
-            <div class="market-grid"></div>
-            <svg viewBox="0 0 300 130" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#55a77e" stop-opacity=".24"/>
-                  <stop offset="1" stop-color="#55a77e" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <path d="M0,101 C24,96 38,104 58,89 C78,73 88,91 107,79 C128,66 141,78 158,61 C176,43 192,64 211,48 C231,30 246,42 263,27 C278,15 289,22 300,10 L300,130 L0,130 Z" fill="url(#fill)"/>
-              <path id="marketPath" d="M0,101 C24,96 38,104 58,89 C78,73 88,91 107,79 C128,66 141,78 158,61 C176,43 192,64 211,48 C231,30 246,42 263,27 C278,15 289,22 300,10" fill="none" stroke="#2f815c" stroke-width="3"/>
-            </svg>
-          </div>
-          <div class="market-summary">
-            <div class="summary-item"><span>نمو المؤشر</span><strong id="marketChange" class="gain">تحميل...</strong></div>
-            <div class="summary-item"><span>القيمة الآن</span><strong id="marketPrice">تحميل...</strong></div>
-          </div>
-        </aside>
-      </div>
-
-      <section class="section" id="companies">
-        <div class="section-title"><h2>أكبر الشركات العالمية</h2><a href="#">عرض الكل ←</a></div>
-        <div class="stock-grid">
-          <article class="stock-card" data-symbol="AAPL">
-            <div class="stock-top"><div class="company"><div class="logo apple">A</div><div class="company-name"><strong>Apple</strong><span>AAPL</span></div></div><span class="halal">حلال مبدئيًا</span></div>
-            <div class="stock-bottom"><div class="mini"><svg viewBox="0 0 82 38"><path d="M1 31 C12 28,14 20,24 24 S37 15,45 18 S58 8,67 12 S75 6,81 4"/></svg></div><div class="price"><strong>$228.42</strong><span class="gain">+1.82%</span></div></div>
-          </article>
-          <article class="stock-card" data-symbol="NVDA">
-            <div class="stock-top"><div class="company"><div class="logo nvidia">NV</div><div class="company-name"><strong>NVIDIA</strong><span>NVDA</span></div></div><span class="halal">حلال مبدئيًا</span></div>
-            <div class="stock-bottom"><div class="mini"><svg viewBox="0 0 82 38"><path d="M1 32 C10 31,16 24,23 26 S36 20,43 23 S55 12,62 15 S73 7,81 3"/></svg></div><div class="price"><strong>$134.29</strong><span class="gain">+2.31%</span></div></div>
-          </article>
-          <article class="stock-card" data-symbol="MSFT">
-            <div class="stock-top"><div class="company"><div class="logo microsoft">M</div><div class="company-name"><strong>Microsoft</strong><span>MSFT</span></div></div><span class="halal">حلال مبدئيًا</span></div>
-            <div class="stock-bottom"><div class="mini"><svg viewBox="0 0 82 38"><path d="M1 29 C12 33,19 24,27 26 S40 16,48 19 S61 10,68 13 S76 8,81 6"/></svg></div><div class="price"><strong>$424.56</strong><span class="gain">+0.74%</span></div></div>
-          </article>
-          <article class="stock-card" data-symbol="2222.SA">
-            <div class="stock-top"><div class="company"><div class="logo saudi">M</div><div class="company-name"><strong>أرامكو</strong><span>2222.SA</span></div></div><span class="halal">متوافق شرعيًا</span></div>
-            <div class="stock-bottom"><div class="mini"><svg viewBox="0 0 82 38"><path d="M1 25 C10 20,17 29,27 22 S39 27,48 18 S60 20,68 11 S76 13,81 7"/></svg></div><div class="price"><strong>ر.س 28.45</strong><span class="gain">+0.58%</span></div></div>
-          </article>
+    <section class="section" id="path-finder">
+      <div class="section-head"><div><h2>اكتشف مسارك خلال دقيقة</h2><p>أجب باختيارين فقط واحصل على خطة تعلم أولية قابلة للتعديل</p></div></div>
+      <div class="planner">
+        <div class="planner-form">
+          <label for="trackSelect">اختر المجال الذي يثيرك</label>
+          <select id="trackSelect"><option value="ai">الذكاء الاصطناعي وعلوم البيانات</option><option value="software">هندسة البرمجيات وتطوير المنتجات</option><option value="cyber">الأمن السيبراني والحماية الرقمية</option><option value="cloud">السحابة وDevOps والمنصات</option></select>
+          <label>مستوى خبرتك الحالية</label>
+          <div class="level-pills"><button class="active" data-level="beginner">مبتدئ</button><button data-level="intermediate">متوسط</button><button data-level="advanced">متقدم</button></div>
+          <button class="generate" id="generatePlan">أنشئ خطتي الأسبوعية</button>
         </div>
-      </section>
-
-      <section class="section" id="top-companies">
-        <div class="section-title"><h2>توب 10 شركات عالمية في الأسهم والتداول</h2><a href="#">مقارنة الشركات ←</a></div>
-        <div class="top-table">
-          <div class="table-head">
-            <span>الشركة</span><span>رمز السهم</span><span>السعر التقريبي</span><span>التغير اليومي</span><span>حالة الاختيار</span>
-          </div>
-          <div class="table-row" data-symbol="AAPL"><b class="rank">1</b><div class="table-company"><span class="table-logo apple">A</span><strong>Apple</strong></div><span>AAPL</span><strong class="live-price">—</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
-          <div class="table-row" data-symbol="NVDA"><b class="rank">2</b><div class="table-company"><span class="table-logo nvidia">N</span><strong>NVIDIA</strong></div><span>NVDA</span><strong class="live-price">—</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
-          <div class="table-row" data-symbol="MSFT"><b class="rank">3</b><div class="table-company"><span class="table-logo microsoft">M</span><strong>Microsoft</strong></div><span>MSFT</span><strong class="live-price">—</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
-          <div class="table-row" data-symbol="AMZN"><b class="rank">4</b><div class="table-company"><span class="table-logo amazon">a</span><strong>Amazon</strong></div><span>AMZN</span><strong class="live-price">—</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
-          <div class="table-row" data-symbol="GOOGL"><b class="rank">5</b><div class="table-company"><span class="table-logo google">G</span><strong>Alphabet</strong></div><span>GOOGL</span><strong class="live-price">—</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
-          <div class="table-row" data-symbol="META"><b class="rank">6</b><div class="table-company"><span class="table-logo meta">∞</span><strong>Meta Platforms</strong></div><span>META</span><strong class="live-price">—</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
-          <div class="table-row" data-symbol="TSLA"><b class="rank">7</b><div class="table-company"><span class="table-logo tesla">T</span><strong>Tesla</strong></div><span>TSLA</span><strong class="live-price">—</strong><strong class="live-change">--</strong><span class="halal">مراجعة شرعية</span></div>
-          <div class="table-row" data-symbol="AVGO"><b class="rank">8</b><div class="table-company"><span class="table-logo broadcom">B</span><strong>Broadcom</strong></div><span>AVGO</span><strong class="live-price">—</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
-          <div class="table-row" data-symbol="2222.SA"><b class="rank">9</b><div class="table-company"><span class="table-logo saudi">M</span><strong>أرامكو</strong></div><span>2222.SA</span><strong class="live-price">—</strong><strong class="live-change">--</strong><span class="halal">متوافق شرعيًا</span></div>
-          <div class="table-row" data-symbol="LLY"><b class="rank">10</b><div class="table-company"><span class="table-logo eli">E</span><strong>ELI Lilly</strong></div><span>LLY</span><strong class="live-price">—</strong><strong class="live-change">--</strong><span class="halal">حلال مبدئيًا</span></div>
+        <div class="planner-result">
+          <div class="plan-top"><h3 id="planTitle">خطة الذكاء الاصطناعي للمبتدئين</h3><span class="plan-badge" id="planDuration">10 ساعات / أسبوع</span></div>
+          <div class="week-list" id="weekList"></div>
         </div>
-        <p class="market-note" id="dataStatus">بيانات مباشرة من Yahoo Finance. قد تتأخر الأسعار بحسب وقت السوق أو توفر المصدر. راجع منصة التداول واخضع قرار الشراء للمراجعة الشرعية والمخاطر.</p>
-      </section>
-    </main>
-  </div>
-      <script>
-        const toAmount = (value, currency) => {
-          const locale = currency === "SAR" ? "ar-SA" : "en-US";
-          return new Intl.NumberFormat(locale, {
-            style: "currency",
-            currency: currency || "USD",
-            maximumFractionDigits: 2
-          }).format(value);
-        };
+      </div>
+    </section>
 
-        async function loadQuote(symbol) {
-          if (!symbol.startsWith("^") && !symbol.endsWith(".SA")) {
-            try {
-              const controller = new AbortController();
-              const timeout = setTimeout(() => controller.abort(), 8000);
-              const nasdaqUrl = `https://api.nasdaq.com/api/quote/${encodeURIComponent(symbol)}/info?assetclass=stocks`;
-              const nasdaqResponse = await fetch(nasdaqUrl, {
-                headers: { "Accept": "application/json" },
-                signal: controller.signal
-              });
-              clearTimeout(timeout);
-              if (nasdaqResponse.ok) {
-                const quote = await nasdaqResponse.json();
-                const data = quote.data?.primaryData;
-                if (data?.lastSalePrice) {
-                  const price = Number(String(data.lastSalePrice).replace(/[^0-9.-]/g, ""));
-                  const change = Number(String(data.percentageChange).replace(/[^0-9.-]/g, ""));
-                  if (Number.isFinite(price)) {
-                    return {
-                      meta: {
-                        symbol,
-                        currency: "USD",
-                        regularMarketPrice: price,
-                        regularMarketChangePercent: change
-                      }
-                    };
-                  }
-                }
-              }
-            } catch (error) {
-              // Fall back to Yahoo when Nasdaq is blocked or unavailable.
-            }
-          }
+    <section class="section" id="domains">
+      <div class="section-head"><div><h2>أهم مجالات التقنية</h2><p>اختر المسار حسب طبيعة العمل والمهارات التي تحبها</p></div><a href="#sources">المراجع الرسمية ←</a></div>
+      <div class="domain-grid">
+        <article class="domain"><div class="domain-top"><div class="domain-icon ai">AI</div><span>الذكاء الاصطناعي</span></div><h3>نماذج، بيانات، وتطبيقات ذكية</h3><p>يبني أنظمة تتعلم من البيانات وتدعم القرار، النصوص، الرؤية الحاسوبية، والتوصيات.</p><ul><li>Python وعلوم البيانات</li><li>تعلم آلي ونماذج لغوية كبيرة</li><li>تنقيح بيانات وتقييم نماذج</li></ul></article>
+        <article class="domain"><div class="domain-top"><div class="domain-icon code">{" "}</div><span>هندسة البرمجيات</span></div><h3>منتجات تعمل على الويب والجوال والسحابة</h3><p>تحويل المتطلبات إلى أنظمة موثوقة قابلة للتوسع والصيانة باستخدام أدوات اختبار ونشر حديثة.</p><ul><li>JavaScript وPython وJava أو C#</li><li>واجهات وتطبيقات وخدمات خلفية</li><li>Git وDevOps والحوسبة السحابية</li></ul></article>
+        <article class="domain"><div class="domain-top"><div class="domain-icon security">CY</div><span>الأمن السيبراني</span></div><h3>حماية الأنظمة والبيانات والبنية الرقمية</h3><p>كشف التهديدات، تقوية الأنظمة، الاستجابة للحوادث، والامتثال للمعايير الوطنية والدولية.</p><ul><li>شبكات وأدوات SOC وتحليل أحمال</li><li>اختبار اختراق أخلاقي وHardening</li><li>إدارة مخاطر والاستجابة للحوادث</li></ul></article>
+      </div>
+    </section>
 
-          let payload;
-          try {
-            const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 8000);
-            const proxyResponse = await fetch(`/api/quote?symbol=${encodeURIComponent(symbol)}`);
-            clearTimeout(timeout);
-            if (proxyResponse.ok) payload = await proxyResponse.json();
-          } catch (error) {
-            payload = null;
-          }
+    <section class="section" id="market">
+      <div class="section-head"><div><h2>سوق العمل ومسار الخبرة</h2><p>الطلب الحقيقي يظهر في الجمع بين المهارة التقنية وفهم القطاع وملفات الأعمال</p></div></div>
+      <div class="track-grid">
+        <div class="roadmap"><h3>خارطة تعلم مقترحة لمدة 12 شهرًا</h3><div class="roadmap-list">
+          <div class="step"><div class="step-num">1</div><h4>أساسيات 2–3 أشهر</h4><p>برمجة، Git، شبكات، Linux وقواعد بيانات.</p></div>
+          <div class="step"><div class="step-num">2</div><h4>مسار متخصص 3 أشهر</h4><p>مشروع واحد عميق في الذكاء أو الويب أو الأمن.</p></div>
+          <div class="step"><div class="step-num">3</div><h4>مشاريع وشهادة 3 أشهر</h4><p>اختبارات، نشر، توثيق، وشهادة مناسبة للمسار.</p></div>
+          <div class="step"><div class="step-num">4</div><h4>سوق وتدريب 3 أشهر</h4><p>تدريب تعاوني، Hackathon، GitHub وملفات أعمال حقيقية.</p></div>
+        </div></div>
+        <div class="market"><h3>أكثر مهارات الدمج طلبًا</h3><div class="demand-list">
+          <div class="demand-item"><strong>Python + SQL + بيانات</strong><span>عالية</span><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="demand-item"><strong>JavaScript + السحابة</strong><span>عالية</span><div class="bar"><i style="width:88%"></i></div></div>
+          <div class="demand-item"><strong>أمن شبكات وتحليل تهديدات</strong><span>عالية</span><div class="bar"><i style="width:85%"></i></div></div>
+          <div class="demand-item"><strong>ذكاء اصطناعي مسؤول وتقييم نماذج</strong><span>متنامية</span><div class="bar"><i style="width:78%"></i></div></div>
+        </div></div>
+      </div>
+    </section>
 
-          if (!payload) {
-            const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 8000);
-            const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=5d`;
-            const response = await fetch(yahooUrl, { signal: controller.signal });
-            clearTimeout(timeout);
-            if (!response.ok) throw new Error(`تعذر جلب ${symbol}`);
-            payload = await response.json();
-          }
-          const chart = payload.chart?.result?.[0];
-          if (!chart) throw new Error(`لا توجد بيانات لـ ${symbol}`);
-          return chart;
-        }
+    <section class="section">
+      <div class="section-head"><div><h2>المسميات الوظيفية الشائعة</h2><p>شروط ومهام كل دور تختلف بحسب الشركة ومستوى الخبرة</p></div></div>
+      <div class="role-grid">
+        <article class="role"><code>SOFTWARE</code><h3>مهندس برمجيات</h3><p>تصميم وتطوير واختبار الأنظمة والواجهات والخدمات الخلفية.</p><span class="tag">مبتدئ → أولي → متوسط</span></article>
+        <article class="role"><code>DATA / AI</code><h3>مهندس تعلم آلي</h3><p>بناء نماذج جاهزة للإنتاج، خطوط بيانات، قياس أداء ونشر ذكي.</p><span class="tag">رياضيات + Python</span></article>
+        <article class="role"><code>SECURITY</code><h3>محلل أمن سيبراني</h3><p>مراقبة التنبيهات، تحليل أدلة، تقارير طوارئ، وتحسين الضوابط.</p><span class="tag">Networks + SOC</span></article>
+        <article class="role"><code>CLOUD / DEVOPS</code><h3>مهندس سحابة أو منصات</h3><p>أتمتة النشر والبنية التحتية والمراقبة والأمان في بيئات سحابية.</p><span class="tag">Linux + CI/CD</span></article>
+      </div>
+    </section>
 
-        function applyQuote(chart) {
-          const meta = chart.meta;
-          const price = meta.regularMarketPrice ?? meta.chartPreviousClose;
-          const change = meta.regularMarketChangePercent;
-          if (typeof change !== "number") return;
-          const changeText = `${change >= 0 ? "+" : ""}${change.toFixed(2)}%`;
-          const currency = meta.currency === "SAR" ? "SAR" : meta.currency || "USD";
+    <section class="section" id="universities">
+      <div class="section-head"><div><h2>جامعات سعودية تقدم تخصصات تقنية بارزة</h2><p>تحقق القبول والتخصص والرسوم والمنح من الصفحة الرسمية للمؤسسة</p></div></div>
+      <div class="search-box"><input id="universitySearch" type="search" placeholder="ابحث عن جامعة أو تخصص..."><button id="clearSearch" aria-label="مسح البحث">×</button></div>
+      <div class="filters" id="universityFilters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="computer">علوم حاسب</button><button class="filter" data-filter="ai">ذكاء اصطناعي</button><button class="filter" data-filter="cyber">أمن سيبراني</button><button class="filter" data-filter="graduate">دراسات عليا</button></div>
+      <div class="university-grid">
+        <article class="university" data-category="computer ai"><div class="uni-top"><div class="uni-logo">KSU</div><h3>جامعة الملك سعود</h3></div><p>علوم الحاسب، هندسة البرمجيات، وتخصصات الذكاء والبيانات ضمن كلية علوم الحاسب والمعلومات.</p><a href="https://csc.ksu.edu.sa/" target="_blank" rel="noopener">الكلية الرسمية ←</a></article>
+        <article class="university" data-category="computer ai graduate"><div class="uni-top"><div class="uni-logo">KF</div><h3>جامعة الملك فهد للبترول والمعادن</h3></div><p>علوم الحاسب وهندسة البرمجيات وهندسة الأنظمة، مع برامج بحثية وسُبل لمرحلة الدراسات العليا.</p><a href="https://www.kfupm.edu.sa/academics/colleges/computer-sciences-and-engineering" target="_blank" rel="noopener">الكلية الرسمية ←</a></article>
+        <article class="university" data-category="computer ai cyber"><div class="uni-top"><div class="uni-logo">KA</div><h3>جامعة الملك عبدالعزيز</h3></div><p>برامج معلوماتية وحاسوبية، ذكاء اصطناعي، وأمن سيبراني ضمن كليات جامعة الملك عبدالعزيز.</p><a href="https://computing.kau.edu.sa/" target="_blank" rel="noopener">الكلية الرسمية ←</a></article>
+        <article class="university" data-category="computer ai graduate"><div class="uni-top"><div class="uni-logo">KAU</div><h3>جامعة الملك عبدالله للعلوم والتقنية</h3></div><p>دراسات وبحث متقدم في علوم الحاسب والذكاء الاصطناعي والحوسبة والهندسة؛ مؤسسة بحثية للدراسات العليا.</p><a href="https://www.kaust.edu.sa/en/academics/academic-degrees" target="_blank" rel="noopener">الدراسات الرسمية ←</a></article>
+        <article class="university" data-category="computer ai cyber"><div class="uni-top"><div class="uni-logo">PU</div><h3>جامعة الأمير سلطان</h3></div><p>علوم الحاسب والذكاء الاصطناعي والأمن السيبراني والتطبيقات الرقمية ضمن كلية علوم الحاسب والمعلومات.</p><a href="https://www.psu.edu.sa/academics/ccis/" target="_blank" rel="noopener">الكلية الرسمية ←</a></article>
+        <article class="university" data-category="computer ai cyber"><div class="uni-top"><div class="uni-logo">PNU</div><h3>جامعة الأميرة نورة</h3></div><p>كلية الحاسب وتقنية المعلومات تقدم برامج تخصصية ومعامل وتدريبًا في مجالات البرمجة والذكاء والأمن.</p><a href="https://www.pnu.edu.sa/" target="_blank" rel="noopener">الموقع الرسمي ←</a></article>
+      </div>
+    </section>
 
-          document.querySelectorAll(`[data-symbol="${CSS.escape(meta.symbol)}"]`).forEach((element) => {
-            const priceElement = element.querySelector(".live-price, .price strong");
-            const changeElement = element.querySelector(".live-change, .price span");
-            if (priceElement) priceElement.textContent = toAmount(price, currency);
-            if (changeElement) {
-              changeElement.textContent = changeText;
-              changeElement.classList.toggle("gain", change >= 0);
-              changeElement.classList.toggle("loss", change < 0);
-            }
-          });
-        }
+    <section class="section" id="sources">
+      <div class="sources"><h2>المصادر الرسمية الموثوقة</h2><div class="source-grid">
+        <div class="source"><strong>SDAIA / سدايا</strong><span>الاستراتيجية والسياسات والذكاء الاصطناعي</span><a href="https://sdaia.gov.sa/" target="_blank" rel="noopener">زيارة SDAIA ←</a></div>
+        <div class="source"><strong>الهيئة الوطنية للأمن السيبراني</strong><span>أطر الأمن والوعي والمهارات الوطنية</span><a href="https://nca.gov.sa/" target="_blank" rel="noopener">زيارة NCA ←</a></div>
+        <div class="source"><strong>المجموعة الرقمية الحكومية</strong><span>الرؤية الوطنية والدفع الرقمي والبنية الحكومية</span><a href="https://dga.gov.sa/" target="_blank" rel="noopener">زيارة DGA ←</a></div>
+        <div class="source"><strong>رؤية السعودية 2030</strong><span>البرامج والأهداف والتحول الرقمي والاقتصادي</span><a href="https://www.vision2030.gov.sa/" target="_blank" rel="noopener">زيارة الرؤية ←</a></div>
+      </div><p class="note">ملاحظة: هذه الصفحة دليل إرشادي وليست ضمانًا للتوظيف أو القبول الجامعي أو تصريحًا بإمتلاك المهارات. الأرقام والاختصاصات قد تتغير؛ تحقق دائمًا من المصدر الرسمي والصفحة المحدثة للجامعة أو جهة الترخيص قبل اتخاذ قرار.</p></div>
+    </section>
+  </main>
+  <footer class="footer"><span>مسار تقني — دليل مهني سعودي</span><span>تاريخ مراجعة المحتوى: ديسمبر 2026</span></footer>
+    <script>
+      const plans = {
+        ai:{name:"الذكاء الاصطناعي وعلوم البيانات", weeks:[
+          ["أساس Python","مفاهيم، مكتبات NumPy وPandas","6 س"],
+          ["SQL والبيانات","تنظيف بيانات واستعلامات","8 س"],
+          ["تعلم آلي","نماذج تصنيف وتقييم","10 س"],
+          ["مشروع بيانات","دفتر عمل ونشر تقرير","12 س"]
+        ]},
+        software:{name:"هندسة البرمجيات", weeks:[
+          ["أساس البرمجة","حلقات ودوال وبنية بيانات","6 س"],
+          ["Git والويب","إصدارات وHTML/CSS/JavaScript","8 س"],
+          ["خدمة خلفية","API واختبارات وقواعد بيانات","10 س"],
+          ["مشروع كامل","واجهة + API + نشر","12 س"]
+        ]},
+        cyber:{name:"الأمن السيبراني", weeks:[
+          ["شبكات وLinux","TCP/IP وأوامر وأنظمة","6 س"],
+          ["أمن أساسيات","تهديدات وHardening والتشفير","8 س"],
+          ["SOC والتحليل","سجلات وتنبيهات واستجابة","10 س"],
+          ["مختبر دفاعي","محاكاة حادث وتقرير احترافي","12 س"]
+        ]},
+        cloud:{name:"السحابة والمنصات", weeks:[
+          ["Linux والشبكات","مفاهيم خوادم واتصالات","6 س"],
+          ["Git وCI/CD","أتمتة بناء واختبار ونشر","8 س"],
+          ["Docker والسحابة","حاويات وخدمات منصات","10 س"],
+          ["مشروع إنتاجي","بنية مراقبة ورفع تكلفة مرنة","12 س"]
+        ]}
+      };
+      let level="beginner";
+      document.querySelectorAll(".level-pills button").forEach(button=>{
+        button.addEventListener("click",()=>{
+          document.querySelectorAll(".level-pills button").forEach(item=>item.classList.remove("active"));
+          button.classList.add("active");level=button.dataset.level;
+        });
+      });
+      function generatePlan(){
+        const track=document.getElementById("trackSelect").value;
+        const plan=plans[track];
+        const levelName={beginner:"للمبتدئين",intermediate:"لمستوى متوسط",advanced:"لمستوى متقدم"}[level];
+        document.getElementById("planTitle").textContent=`خطة ${plan.name} ${levelName}`;
+        document.getElementById("planDuration").textContent=level==="beginner"?"10 ساعات / أسبوع":level==="intermediate"?"12 ساعة / أسبوع":"15 ساعة / أسبوع";
+        document.getElementById("weekList").innerHTML=plan.weeks.map((week,index)=>`
+          <div class="week reveal" style="animation-delay:${index*.06}s">
+            <div class="week-num">${index+1}</div>
+            <div><strong>${week[0]}</strong><br><span>${week[1]}</span></div>
+            <small>${week[2]}</small>
+          </div>`).join("");
+      }
+      document.getElementById("generatePlan").addEventListener("click",generatePlan);
+      generatePlan();
 
-        async function loadMarketData() {
-          const status = document.getElementById("dataStatus");
-          try {
-            const response = await fetch(`./data/quotes.json?v=${Date.now()}`);
-            if (!response.ok) throw new Error("Quotes file unavailable");
-            const quotes = await response.json();
-            let successCount = 0;
+      const search=document.getElementById("universitySearch");
+      let activeFilter="all";
+      function filterUniversities(){
+        const query=search.value.trim().toLower();
+        document.querySelectorAll(".university").forEach(card=>{
+          const categories=card.dataset.category||"";
+          const matchesFilter=activeFilter==="all"||categories.includes(activeFilter);
+          const matchesSearch=!query||card.textContent.toLower().includes(query);
+          card.classList.toggle("hidden",!(matchesFilter&&matchesSearch));
+        });
+      }
+      search.addEventListener("input",filterUniversities);
+      document.getElementById("clearSearch").addEventListener("click",()=>{search.value="";search.focus();filterUniversities();});
+      document.querySelectorAll(".filter").forEach(button=>{
+        button.addEventListener("click",()=>{
+          document.querySelectorAll(".filter").forEach(item=>item.classList.remove("active"));
+          button.classList.add("active");activeFilter=button.dataset.filter;filterUniversities();
+        });
+      });
 
-            Object.entries(quotes.quotes || {}).forEach(([symbol, quote]) => {
-              const element = document.querySelector(`[data-symbol="${CSS.escape(symbol)}"]`);
-              if (!element || typeof quote.price !== "number") return;
-              const currency = quote.currency === "SAR" ? "SAR" : "USD";
-              const priceElement = element.querySelector(".live-price, .price strong");
-              const changeElement = element.querySelector(".live-change, .price span");
-              if (priceElement) priceElement.textContent = toAmount(quote.price, currency);
-              if (changeElement && typeof quote.changePercent === "number") {
-                const changeText = `${quote.changePercent >= 0 ? "+" : ""}${quote.changePercent.toFixed(2)}%`;
-                changeElement.textContent = changeText;
-                changeElement.classList.toggle("gain", quote.changePercent >= 0);
-                changeElement.classList.toggle("loss", quote.changePercent < 0);
-              }
-              successCount++;
-            });
-
-            const market = quotes.quotes?.["^GSPC"];
-            if (market) {
-              document.getElementById("marketPrice").textContent = toAmount(market.price, "USD");
-              if (typeof market.changePercent === "number") {
-                document.getElementById("marketChange").textContent =
-                  `${market.changePercent >= 0 ? "+" : ""}${market.changePercent.toFixed(2)}%`;
-              }
-            }
-
-            if (successCount > 0) {
-              const updated = quotes.updatedAt
-                ? new Intl.DateTimeFormat("ar-SA", { dateStyle: "medium", timeStyle: "short" }).format(new Date(quotes.updatedAt))
-                : "غير محدد";
-              status.textContent = `آخر تحديث للسوق: ${updated}. المصدر: Yahoo Finance عبر التحديث المجدول. الأسعار قد تتأخر عن جلسة التداول.`;
-            } else {
-              status.textContent = "لا توجد بيانات أسعار متاحة حالياً. سيتم المحاولة عند التحديث التالي.";
-            }
-          } catch (error) {
-            status.textContent = "تعذر قراءة بيانات السوق المحدثة. لا توجد أسعار حية متاحة حالياً.";
-          }
-        }
-
-        loadMarketData();
-        setTimeout(() => {
-          const marketStatus = document.getElementById("dataStatus");
-          if (marketStatus && marketStatus.textContent.includes("تحميل")) {
-            marketStatus.textContent = "انتهت مهلة الاتصال بمصدر السوق المباشر.";
-          }
-          document.querySelectorAll(".live-price").forEach((item) => {
-            if (item.textContent === "تحميل...") item.textContent = "غير متاح";
-          });
-        }, 18000);
-      </script>
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add("reveal");});
+      },{threshold:.12});
+      document.querySelectorAll(".domain,.step,.role,.university,.source").forEach(element=>observer.observe(element));
+    </script>
 </body>
 </html>
